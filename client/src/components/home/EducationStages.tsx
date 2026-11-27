@@ -65,18 +65,19 @@ export const EducationStages = () => {
           </p>
         </div>
 
-        {/* Сетка карточек: верх — полное фото без обрезки, низ — чистый текстовый блок */}
+        {/* Сетка карточек */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {stages.map((stage) => (
             <div
               key={stage.id}
               className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer"
             >
-              {/* Контейнер фото с альбомными пропорциями — картинка видна целиком */}
               <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-100">
                 <img
                   src={stage.imageUrl}
                   alt={stage.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-school-navy/90 backdrop-blur-xs text-white shadow-xs">
@@ -84,7 +85,6 @@ export const EducationStages = () => {
                 </span>
               </div>
 
-              {/* Текстовая часть карточки */}
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-base font-bold text-school-navy tracking-tight mb-1 leading-snug">
@@ -110,3 +110,5 @@ export const EducationStages = () => {
     </section>
   );
 };
+
+export default EducationStages;

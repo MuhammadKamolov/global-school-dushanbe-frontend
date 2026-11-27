@@ -5,24 +5,30 @@ interface HeroProps {
 
 export const Hero = ({ onOpenModal, onExploreStages }: HeroProps) => {
   return (
-    <section className="relative w-full bg-slate-900 text-white min-h-[580px] lg:aspect-16/9 flex items-center overflow-hidden">
+    <section className="relative w-full bg-slate-900 text-white h-[calc(100vh-136px)] min-h-[560px] max-h-[820px] flex items-center justify-center overflow-hidden">
+      {/* Фоновое изображение кампуса */}
       <img
         src="/images/hero-image-main.webp"
         alt="Здание международной школы Global School в Душанбе"
-        className="absolute inset-0 w-full h-full object-cover object-[center_35%] pointer-events-none"
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 w-full h-full object-cover object-[center_32%] pointer-events-none"
       />
 
+      {/* Лёгкое затемнение для читаемости текста */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-linear-to-b from-slate-950/35 via-slate-950/45 to-slate-950/75"
       />
 
       <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        {/* Верхняя плашка */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-school-navy-dark/75 backdrop-blur-md border border-white/25 text-school-ice text-[11px] sm:text-xs font-semibold tracking-wide uppercase mb-5 shadow-sm">
           <span className="w-2 h-2 rounded-full bg-school-terracotta animate-pulse shrink-0" />
           <span>ДУШАНБЕ · ЧАСТНАЯ ШКОЛА И ДЕТСКИЙ САД · 1–11 КЛАССЫ</span>
         </div>
 
+        {/* Главный заголовок */}
         <h1 className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-black tracking-tight leading-tight lg:whitespace-nowrap [text-shadow:0_2px_16px_rgba(10,18,44,0.9)]">
           Global School —{' '}
           <span className="text-school-ice">
@@ -30,14 +36,17 @@ export const Hero = ({ onOpenModal, onExploreStages }: HeroProps) => {
           </span>
         </h1>
 
+        {/* Подзаголовок */}
         <p className="mt-4 text-base sm:text-lg lg:text-xl text-white font-semibold leading-relaxed lg:whitespace-nowrap [text-shadow:0_2px_12px_rgba(10,18,44,0.95)]">
           Единая образовательная экосистема от раннего детства до поступления в ведущие мировые вузы.
         </p>
 
+        {/* Фраза про сильный старт */}
         <p className="mt-8 sm:mt-10 text-base sm:text-xl lg:text-[22px] font-bold text-white lg:whitespace-nowrap [text-shadow:0_2px_12px_rgba(10,18,44,0.95)]">
           Мы даём вашему ребёнку сильный старт во взрослую жизнь.
         </p>
 
+        {/* Кнопки действий */}
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
           <button
             type="button"

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -8,7 +8,7 @@ import { BentoGrid } from './components/home/BentoGrid';
 import { InquiryModal } from './components/modals/InquiryModal';
 import { AuthModal } from './components/modals/AuthModal';
 import { AboutView } from './components/about/AboutView';
-import { EducationView } from './components/education/EducationView';
+import { EducationView, type EducationStageKey } from './components/education/EducationView';
 import { AdmissionsView } from './components/admissions/AdmissionsView';
 import { NewspaperView } from './components/newspaper/NewspaperView';
 import { LeaderboardView } from './components/leaderboard/LeaderboardView';
@@ -19,7 +19,40 @@ import { AdminPortalView } from './components/admin/AdminPortalView';
 
 function MainLayout() {
   const [currentTab, setCurrentTab] = useState<TabType>('home');
+  const [selectedEducationStage, setSelectedEducationStage] = useState<EducationStageKey>('kindergarten');
+  const [educationScrollTarget, setEducationScrollTarget] = useState<'program' | 'clubs' | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Плавный скролл наверх при переключении разделов (если не выбран переход к конкретной программе)
+  useEffect(() => {
+    if (currentTab === 'education' && educationScrollTarget) {
+      return;
+    }
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+  }, [currentTab, educationScrollTarget]);
+
+  const handleNavigate = (tab: TabType) => {
+    setEducationScrollTarget(null);
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
+    setCurrentTab(tab);
+  };
+
+  // Переход из футера сразу в конкретную программу образования
+  const handleSelectProgramFromFooter = (stage: EducationStageKey | 'clubs') => {
+    if (stage === 'clubs') {
+      setEducationScrollTarget('clubs');
+    } else {
+      setSelectedEducationStage(stage);
+      setEducationScrollTarget('program');
+    }
+    setCurrentTab('education');
+  };
 
   const scrollToStages = () => {
     const section = document.getElementById('stages-section');
@@ -50,52 +83,56 @@ function MainLayout() {
       {/* Шапка сайта */}
       <Header
         currentTab={currentTab}
-        setCurrentTab={setCurrentTab}
+        setCurrentTab={handleNavigate}
         onOpenModal={() => setIsModalOpen(true)}
       />
 
-      {/* Основной контент: 100% экранов подключены */}
+      {/* Основной контент */}
       <main className="flex-1">
         {currentTab === 'home' && (
           <>
-            <Hero 
-              onOpenModal={() => setIsModalOpen(true)} 
-              onExploreStages={scrollToStages} 
+            <Hero
+              onOpenModal={() => setIsModalOpen(true)}
+              onExploreStages={scrollToStages}
             />
             <EducationStages />
-            <BentoGrid onNavigate={setCurrentTab} />
+            <BentoGrid onNavigate={handleNavigate} />
           </>
         )}
 
         {currentTab === 'about' && (
-          <AboutView 
-            onNavigate={setCurrentTab} 
-            onOpenModal={() => setIsModalOpen(true)} 
+          <AboutView
+            onNavigate={handleNavigate}
+            onOpenModal={() => setIsModalOpen(true)}
           />
         )}
 
         {currentTab === 'education' && (
-          <EducationView 
-            onNavigate={setCurrentTab} 
-            onOpenModal={() => setIsModalOpen(true)} 
+          <EducationView
+            onNavigate={handleNavigate}
+            onOpenModal={() => setIsModalOpen(true)}
+            initialStage={selectedEducationStage}
+            scrollTarget={educationScrollTarget}
+            onScrollHandled={() => setEducationScrollTarget(null)}
           />
         )}
 
         {currentTab === 'admissions' && (
           <AdmissionsView onOpenInquiryModal={() => setIsModalOpen(true)} />
         )}
-        
+
         {currentTab === 'newspaper' && <NewspaperView />}
         {currentTab === 'leaderboard' && <LeaderboardView />}
         {currentTab === 'elections' && <ElectionsView />}
-        {currentTab === 'student-portal' && <StudentPortalView onNavigate={setCurrentTab} />}
+        {currentTab === 'student-portal' && <StudentPortalView onNavigate={handleNavigate} />}
         {currentTab === 'admin-portal' && <AdminPortalView />}
       </main>
 
       {/* Подвал */}
-      <Footer 
-        onNavigate={setCurrentTab} 
-        onOpenModal={() => setIsModalOpen(true)} 
+      <Footer
+        onNavigate={handleNavigate}
+        onSelectProgram={handleSelectProgramFromFooter}
+        onOpenModal={() => setIsModalOpen(true)}
       />
 
       {/* Модальные окна */}
