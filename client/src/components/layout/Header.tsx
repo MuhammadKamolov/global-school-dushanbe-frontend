@@ -73,22 +73,14 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
         <button 
           type="button"
           onClick={() => handleNavClick('home')}
-          className="flex flex-col items-center cursor-pointer select-none text-left bg-transparent border-none p-0 focus:outline-hidden shrink-0"
+          className="flex items-center cursor-pointer select-none bg-transparent border-none p-0 focus:outline-hidden shrink-0"
         >
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-8 border-2 border-school-navy rounded-xs grid grid-cols-2 p-0.5 gap-0.5" aria-hidden="true">
-              <div className="bg-school-navy"></div>
-              <div className="bg-school-ice"></div>
-              <div className="bg-school-ice"></div>
-              <div className="bg-school-navy"></div>
-            </div>
-            <span className="text-lg sm:text-xl font-black tracking-wider text-school-navy">
-              GLOBAL SCHOOL
-            </span>
-          </div>
-          <span className="text-[9px] tracking-widest text-slate-400 font-semibold uppercase">
-            International School of Dushanbe
-          </span>
+          {/* Чтобы примерить второй вариант, замени '/images/logo-new.png' на '/images/logos.png' */}
+          <img
+            src="/images/logos.png"
+            alt="Global School — International School of Dushanbe"
+            className="h-10 sm:h-12 w-auto object-contain"
+          />
         </button>
 
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">

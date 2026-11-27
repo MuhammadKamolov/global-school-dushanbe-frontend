@@ -10,43 +10,46 @@ interface StageItem {
 const stages: StageItem[] = [
   {
     id: 'kindergarten',
-    age: '3–6 лет',
-    title: 'Детский сад / Play & Learn',
-    subtitle: 'Мягкая адаптация и среда',
-    description: 'Развитие эмоционального интеллекта, моторики и погружение в английский в игровой форме.',
-    imageUrl: 'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80',
+    age: '2–6 лет',
+    title: 'Детский сад Global Kids',
+    subtitle: 'Время первых открытий',
+    description:
+      'Закладываем основу будущих знаний и самостоятельности. Учимся через игру — Learn & Play, знакомимся с английским, пробуем новое в кружках и секциях. Заботливые педагоги помогают подготовиться к школе в знакомой, безопасной среде.',
+    imageUrl: '/images/kindergarden.webp',
   },
   {
     id: 'primary',
-    age: '6–10 лет',
+    age: '1–4 классы',
     title: 'Начальная школа',
-    subtitle: '1–4 классы',
-    description: 'Фундамент академических знаний, проектная работа и развитие логического мышления.',
-    imageUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80',
+    subtitle: 'Время поверить в свои силы',
+    description:
+      'Развиваем математическое мышление, грамотную речь и навыки общения на английском. Учимся разбираться в заданиях, объяснять свои решения и работать самостоятельно.',
+    imageUrl: '/images/primary.webp',
   },
   {
     id: 'middle',
-    age: '10–15 лет',
+    age: '5–8 классы',
     title: 'Средняя школа',
-    subtitle: '5–9 классы',
-    description: 'Предпрофильные треки, углубленная математика, робототехника и олимпиады.',
-    imageUrl: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80',
+    subtitle: 'Время открывать свои возможности',
+    description:
+      'Углубляем знания и применяем их в проектах и практических задачах. Учимся общаться на иностранных языках, пробуем себя в кружках и спорте, находим свои сильные стороны.',
+    imageUrl: '/images/middle.webp',
   },
   {
     id: 'high',
-    age: '15–18 лет',
-    title: 'Старшая школа & IELTS',
-    subtitle: '10–11 классы',
-    description: 'Интенсивная академическая подготовка к международным вузам и гранты на IELTS.',
-    imageUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
+    age: '9–11 классы',
+    title: 'Профильные классы',
+    subtitle: 'Время узнать себя и выбрать свой путь',
+    description:
+      'Профориентация и больше времени на предметы выбранного направления. Подготовка к IELTS, SAT и поступлению в зарубежные университеты. Увлекательные факультативы на выбор.',
+    imageUrl: '/images/high.webp',
   },
 ];
 
 export const EducationStages = () => {
   return (
-    <section id="stages-section" className="py-14 sm:py-20 bg-white border-b border-slate-200">
+    <section id="stages-section" className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Заголовок секции */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
           <div>
@@ -62,46 +65,40 @@ export const EducationStages = () => {
           </p>
         </div>
 
-        {/* Сетка карточек с гармоничной высотой h-[310px] */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Сетка карточек: верх — полное фото без обрезки, низ — чистый текстовый блок */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {stages.map((stage) => (
             <div
               key={stage.id}
-              className="group relative h-[310px] rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 bg-slate-900 flex flex-col justify-between p-5 cursor-pointer"
+              className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer"
             >
-              {/* Фото с приближением */}
-              <img
-                src={stage.imageUrl}
-                alt={stage.title}
-                className="absolute inset-0 w-full h-full object-cover object-center opacity-70 group-hover:opacity-60 group-hover:scale-105 transition-all duration-500"
-              />
-
-              {/* Затемняющий градиент снизу */}
-              <div 
-                aria-hidden="true" 
-                className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/20" 
-              />
-
-              {/* Верхняя плашка с возрастом */}
-              <div className="relative z-10 flex justify-start">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/20 backdrop-blur-md text-white border border-white/20">
+              {/* Контейнер фото с альбомными пропорциями — картинка видна целиком */}
+              <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-100">
+                <img
+                  src={stage.imageUrl}
+                  alt={stage.title}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-school-navy/90 backdrop-blur-xs text-white shadow-xs">
                   {stage.age}
                 </span>
               </div>
 
-              {/* Нижняя информация */}
-              <div className="relative z-10 text-white">
-                <h3 className="text-base font-bold tracking-tight mb-0.5 leading-snug">
-                  {stage.title}
-                </h3>
-                <p className="text-[11px] font-medium text-school-ice mb-1.5">
-                  {stage.subtitle}
-                </p>
-                <p className="text-[11px] text-slate-300 line-clamp-2 leading-relaxed">
-                  {stage.description}
-                </p>
+              {/* Текстовая часть карточки */}
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="text-base font-bold text-school-navy tracking-tight mb-1 leading-snug">
+                    {stage.title}
+                  </h3>
+                  <p className="text-xs font-semibold text-school-terracotta mb-2.5">
+                    {stage.subtitle}
+                  </p>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {stage.description}
+                  </p>
+                </div>
 
-                <div className="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[10px] font-semibold text-school-ice group-hover:text-white transition-colors">
+                <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-school-navy group-hover:text-school-terracotta transition-colors">
                   <span>Подробнее</span>
                   <span className="transform group-hover:translate-x-1 transition-transform">→</span>
                 </div>
@@ -109,7 +106,6 @@ export const EducationStages = () => {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

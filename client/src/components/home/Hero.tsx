@@ -5,56 +5,54 @@ interface HeroProps {
 
 export const Hero = ({ onOpenModal, onExploreStages }: HeroProps) => {
   return (
-    <section className="relative bg-school-navy text-white py-20 lg:py-28 overflow-hidden">
-      {/* Декоративная подсветка фона */}
-      <div 
-        aria-hidden="true" 
-        className="absolute inset-0 bg-radial from-school-navy-dark via-school-navy to-[#0a122c] opacity-90" 
-      />
-      
-      {/* Тонкая сетка на фоне для технологичного академического вида */}
-      <div 
-        aria-hidden="true" 
-        className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] bg-[size:4rem_4rem]" 
+    <section className="relative w-full bg-slate-900 text-white min-h-[580px] lg:aspect-16/9 flex items-center overflow-hidden">
+      <img
+        src="/images/hero-image-main.webp"
+        alt="Здание международной школы Global School в Душанбе"
+        className="absolute inset-0 w-full h-full object-cover object-[center_35%] pointer-events-none"
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-        {/* Бейдж локации и стандарта */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-school-ice text-xs font-semibold tracking-wide uppercase mb-6">
-          <span className="w-2 h-2 rounded-full bg-school-terracotta animate-pulse" />
-          <span>Душанбе • Международная программа полного дня</span>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-b from-slate-950/35 via-slate-950/45 to-slate-950/75"
+      />
+
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-school-navy-dark/75 backdrop-blur-md border border-white/25 text-school-ice text-[11px] sm:text-xs font-semibold tracking-wide uppercase mb-5 shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-school-terracotta animate-pulse shrink-0" />
+          <span>ДУШАНБЕ · ЧАСТНАЯ ШКОЛА И ДЕТСКИЙ САД · 1–11 КЛАССЫ</span>
         </div>
 
-        {/* Главный заголовок с адаптивным размером (text-3xl -> text-6xl) */}
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight max-w-4xl mx-auto leading-tight sm:leading-none">
-          Учебный календарь и программы на{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-school-ice to-white">
-            2026–2027 год
+        <h1 className="text-2xl sm:text-3xl lg:text-[38px] xl:text-[42px] font-black tracking-tight leading-tight lg:whitespace-nowrap [text-shadow:0_2px_16px_rgba(10,18,44,0.9)]">
+          Global School —{' '}
+          <span className="text-school-ice">
+            образование, которому доверяют.
           </span>
         </h1>
 
-        {/* Подзаголовок */}
-        <p className="mt-6 text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Международная школа от детского сада до выпускных классов: академическая база, 
-          свободный английский язык и подготовка к сдаче IELTS на высший балл.
+        <p className="mt-4 text-base sm:text-lg lg:text-xl text-white font-semibold leading-relaxed lg:whitespace-nowrap [text-shadow:0_2px_12px_rgba(10,18,44,0.95)]">
+          Единая образовательная экосистема от раннего детства до поступления в ведущие мировые вузы.
         </p>
 
-        {/* Кнопки призыва к действию (CTA) */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto">
+        <p className="mt-8 sm:mt-10 text-base sm:text-xl lg:text-[22px] font-bold text-white lg:whitespace-nowrap [text-shadow:0_2px_12px_rgba(10,18,44,0.95)]">
+          Мы даём вашему ребёнку сильный старт во взрослую жизнь.
+        </p>
+
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
           <button
             type="button"
             onClick={onOpenModal}
-            className="w-full sm:w-auto px-6 py-3.5 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-lg hover:shadow-orange-500/20 cursor-pointer"
+            className="w-full sm:w-auto px-7 py-3.5 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-xs sm:text-sm font-bold rounded-xl transition-all shadow-lg cursor-pointer whitespace-nowrap"
           >
-            Заявка на получение информации
+            Записаться на собеседование
           </button>
-          
+
           <button
             type="button"
             onClick={onExploreStages}
-            className="w-full sm:w-auto px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all backdrop-blur-xs cursor-pointer"
+            className="w-full sm:w-auto px-7 py-3.5 bg-school-navy-dark/80 hover:bg-school-navy-dark text-white text-xs sm:text-sm font-bold rounded-xl border border-white/30 backdrop-blur-md transition-all cursor-pointer whitespace-nowrap shadow-lg"
           >
-            Образовательные ступени ↓
+            Выбрать программу ↓
           </button>
         </div>
       </div>
