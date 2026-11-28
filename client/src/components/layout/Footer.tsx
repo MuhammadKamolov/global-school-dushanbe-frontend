@@ -4,7 +4,7 @@ import type { EducationStageKey } from '../education/EducationView';
 
 interface FooterProps {
   onNavigate: (tab: TabType) => void;
-  onSelectProgram: (stage: EducationStageKey | 'clubs') => void;
+  onSelectProgram: (stage: EducationStageKey) => void;
   onOpenModal: () => void;
 }
 
@@ -18,7 +18,6 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
     <footer className="bg-school-navy text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* Бренд */}
           <div className="lg:col-span-4 space-y-4">
             <div className="inline-flex items-center bg-white px-3.5 py-2 rounded-xl select-none shadow-xs">
               <img
@@ -38,7 +37,6 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
             </div>
 
             <div className="pt-2 flex items-center gap-2.5 text-slate-300">
-              {/* Instagram */}
               <a
                 href="https://www.instagram.com/global_school.tj/"
                 target="_blank"
@@ -52,7 +50,6 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </a>
-              {/* Telegram */}
               <a
                 href="https://t.me/globalschooldushanbe"
                 target="_blank"
@@ -65,7 +62,6 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                   <path d="M22 2L15 22l-4-9-9-4 20-7z" />
                 </svg>
               </a>
-              {/* Facebook */}
               <a
                 href="https://www.facebook.com/globalschooltj"
                 target="_blank"
@@ -80,7 +76,6 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
             </div>
           </div>
 
-          {/* Навигация */}
           <div className="lg:col-span-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-school-ice mb-4">
               Навигация
@@ -143,7 +138,6 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
             </ul>
           </div>
 
-          {/* Образовательные ступени */}
           <div className="lg:col-span-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-school-ice mb-4">
               Программы
@@ -185,19 +179,9 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                   Профильные классы · 9–11 классы
                 </button>
               </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectProgram('clubs')}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
-                >
-                  Кружки и секции
-                </button>
-              </li>
             </ul>
           </div>
 
-          {/* Контакты */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-school-ice mb-4">
               Контакты
@@ -238,7 +222,6 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
           </div>
         </div>
 
-        {/* Копирайт */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
           <p>© {new Date().getFullYear()} Global School Dushanbe. Все права защищены.</p>
           <div className="flex items-center gap-4">

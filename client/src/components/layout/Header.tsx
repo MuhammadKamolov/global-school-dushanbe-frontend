@@ -54,7 +54,9 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
+      {/* Верхний ярус: Соцсети + Центр-Логотип + Кнопка заявки / Язык */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+        {/* Левая часть: Соцсети (Десктоп) или Бургер (Мобильные) */}
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -66,6 +68,7 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
           </button>
 
           <div className="hidden lg:flex items-center gap-3.5 text-slate-500">
+            {/* Instagram */}
             <a
               href="https://www.instagram.com/global_school.tj/"
               target="_blank"
@@ -79,6 +82,7 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
               </svg>
             </a>
+            {/* Telegram */}
             <a
               href="https://t.me/globalschooldushanbe"
               target="_blank"
@@ -179,7 +183,7 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative py-3 text-xs font-semibold tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative py-2.5 text-xs font-semibold tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'text-school-navy font-bold'
                       : 'text-slate-600 hover:text-school-navy'
@@ -187,7 +191,7 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-school-terracotta rounded-full" />
+                    <span className="absolute bottom-1.5 left-0 right-0 h-0.5 bg-school-terracotta rounded-full" />
                   )}
                 </button>
               );
