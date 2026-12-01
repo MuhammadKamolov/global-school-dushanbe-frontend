@@ -18,116 +18,115 @@ import type { TabType } from './types';
 import { AdminPortalView } from './components/admin/AdminPortalView';
 
 function MainLayout() {
-  const [currentTab, setCurrentTab] = useState<TabType>('home');
-  const [selectedEducationStage, setSelectedEducationStage] = useState<EducationStageKey>('kindergarten');
-  const [isModalOpen, setIsModalOpen] = useState(false);
+    const [currentTab, setCurrentTab] = useState<TabType>('home');
+    const [selectedEducationStage, setSelectedEducationStage] =
+        useState<EducationStageKey>('kindergarten');
+    const [isModalOpen, setIsModalOpen] = useState(false);
 
-  useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
-  }, []);
-
-  const handleNavigate = (tab: TabType) => {
-    setCurrentTab(tab);
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  };
-
-  const handleSelectProgramFromFooter = (stage: EducationStageKey) => {
-    setSelectedEducationStage(stage);
-    setCurrentTab('education');
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const targetEl = document.getElementById('program-tabs');
-        if (targetEl) {
-          const headerOffset = 135; 
-          const top = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
-          window.scrollTo({
-            top: Math.max(0, top),
-            behavior: 'smooth',
-          });
+    useEffect(() => {
+        if ('scrollRestoration' in window.history) {
+            window.history.scrollRestoration = 'manual';
         }
-      });
-    });
-  };
+        window.scrollTo(0, 0);
+    }, []);
 
-  const scrollToStages = () => {
-    const section = document.getElementById('stages-section');
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+    const handleNavigate = (tab: TabType) => {
+        setCurrentTab(tab);
+        requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    };
 
-  return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
-      <Header
-        currentTab={currentTab}
-        setCurrentTab={handleNavigate}
-        onOpenModal={() => setIsModalOpen(true)}
-      />
+    const handleSelectProgram = (stage: EducationStageKey) => {
+        setSelectedEducationStage(stage);
+        setCurrentTab('education');
 
-      <main className="flex-1">
-        {currentTab === 'home' && (
-          <>
-            <Hero
-              onOpenModal={() => setIsModalOpen(true)}
-              onExploreStages={scrollToStages}
+        setTimeout(() => {
+            const targetEl = document.getElementById('program-tabs');
+            if (targetEl) {
+                const headerOffset = 85;
+                const top =
+                    targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+                window.scrollTo({
+                    top: Math.max(0, top),
+                    behavior: 'smooth',
+                });
+            }
+        }, 50);
+    };
+
+    const scrollToStages = () => {
+        const section = document.getElementById('stages-section');
+        if (section) {
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
+
+    return (
+        <div className="min-h-screen overflow-x-hidden bg-slate-50 flex flex-col font-sans">
+            <Header
+                currentTab={currentTab}
+                setCurrentTab={handleNavigate}
+                onOpenModal={() => setIsModalOpen(true)}
             />
-            <EducationStages />
-            <BentoGrid onNavigate={handleNavigate} />
-          </>
-        )}
 
-        {currentTab === 'about' && (
-          <AboutView
-            onNavigate={handleNavigate}
-            onOpenModal={() => setIsModalOpen(true)}
-          />
-        )}
+            <main className="flex-1">
+                {currentTab === 'home' && (
+                    <>
+                        <Hero
+                            onOpenModal={() => setIsModalOpen(true)}
+                            onExploreStages={scrollToStages}
+                        />
+                        <EducationStages onSelectProgram={handleSelectProgram} />
+                        <BentoGrid />
+                    </>
+                )}
 
-        {currentTab === 'education' && (
-          <EducationView
-            onNavigate={handleNavigate}
-            onOpenModal={() => setIsModalOpen(true)}
-            selectedStage={selectedEducationStage}
-            onSelectStage={setSelectedEducationStage}
-          />
-        )}
+                {currentTab === 'about' && (
+                    <AboutView
+                        onNavigate={handleNavigate}
+                        onOpenModal={() => setIsModalOpen(true)}
+                    />
+                )}
 
-        {currentTab === 'admissions' && (
-          <AdmissionsView onOpenInquiryModal={() => setIsModalOpen(true)} />
-        )}
+                {currentTab === 'education' && (
+                    <EducationView
+                        onNavigate={handleNavigate}
+                        onOpenModal={() => setIsModalOpen(true)}
+                        selectedStage={selectedEducationStage}
+                        onSelectStage={setSelectedEducationStage}
+                    />
+                )}
 
-        {currentTab === 'newspaper' && <NewspaperView />}
-        {currentTab === 'leaderboard' && <LeaderboardView />}
-        {currentTab === 'elections' && <ElectionsView />}
-        {currentTab === 'student-portal' && <StudentPortalView onNavigate={handleNavigate} />}
-        {currentTab === 'admin-portal' && <AdminPortalView />}
-      </main>
+                {currentTab === 'admissions' && (
+                    <AdmissionsView onOpenInquiryModal={() => setIsModalOpen(true)} />
+                )}
 
-      <Footer
-        onNavigate={handleNavigate}
-        onSelectProgram={handleSelectProgramFromFooter}
-        onOpenModal={() => setIsModalOpen(true)}
-      />
+                {currentTab === 'newspaper' && <NewspaperView />}
+                {currentTab === 'leaderboard' && <LeaderboardView />}
+                {currentTab === 'elections' && <ElectionsView />}
+                {currentTab === 'student-portal' && (
+                    <StudentPortalView onNavigate={handleNavigate} />
+                )}
+                {currentTab === 'admin-portal' && <AdminPortalView />}
+            </main>
 
-      <InquiryModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
-      <AuthModal />
-    </div>
-  );
+            <Footer
+                onNavigate={handleNavigate}
+                onSelectProgram={handleSelectProgram}
+                onOpenModal={() => setIsModalOpen(true)}
+            />
+
+            <InquiryModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+            <AuthModal />
+        </div>
+    );
 }
 
 export default function App() {
-  return (
-    <AuthProvider>
-      <MainLayout />
-    </AuthProvider>
-  );
+    return (
+        <AuthProvider>
+            <MainLayout />
+        </AuthProvider>
+    );
 }

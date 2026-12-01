@@ -179,10 +179,9 @@ export const EducationView = ({
         </div>
       </section>
 
-      {/* Переключатель ступеней образования и компактная карточка */}
       <section
         id="program-tabs"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
+        className="scroll-mt-24 lg:scroll-mt-32 flex flex-wrap items-center gap-2 sm:gap-3 mb-6 sm:mb-8"
       >
         <div className="flex flex-wrap gap-2 mb-5">
           {(Object.keys(PROGRAMS) as EducationStageKey[]).map((key) => {

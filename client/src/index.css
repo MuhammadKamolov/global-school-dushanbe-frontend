@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-school-navy: #162766;
-  --color-school-navy-dark: #0f1b45;
-  --color-school-ice: #b5d0eb;
-  --color-school-ice-light: #eaf2fa;
-  --color-school-terracotta: #ea580c;
-  --color-school-terracotta-hover: #c2410c;
+  --color-school-navy: #142B54;
+  --color-school-navy-dark: #0D1D3B;
+  --color-school-terracotta: #E85D24;
+  --color-school-terracotta-hover: #D14E17;
+  --color-school-ice: #C8DCF0;
 }
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #1e293b;
-  background-color: #f8fafc;
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
 }
