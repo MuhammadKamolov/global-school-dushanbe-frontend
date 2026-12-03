@@ -97,7 +97,6 @@ export const AboutView = ({ onNavigate, onOpenModal }: AboutViewProps) => {
     return (
         <div className="py-12 sm:py-16 bg-slate-50 min-h-screen">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Презентационный баннер */}
                 <div className="bg-school-navy text-white rounded-3xl p-8 sm:p-12 mb-12 relative overflow-hidden shadow-xl">
                     <div
                         aria-hidden="true"
@@ -140,7 +139,6 @@ export const AboutView = ({ onNavigate, onOpenModal }: AboutViewProps) => {
                     </div>
                 </div>
 
-                {/* Ключевые метрики доверия */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16">
                     <div className="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs text-center">
                         <span className="text-3xl sm:text-4xl font-black text-school-navy block mb-1">
@@ -191,7 +189,6 @@ export const AboutView = ({ onNavigate, onOpenModal }: AboutViewProps) => {
                     </div>
                 </div>
 
-                {/* Секция: Преподавательский состав */}
                 <div className="mb-16">
                     <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                         <div>
@@ -254,7 +251,6 @@ export const AboutView = ({ onNavigate, onOpenModal }: AboutViewProps) => {
                     </div>
                 </div>
 
-                {/* Секция: Инфраструктура кампуса */}
                 <div className="mb-16">
                     <div className="mb-8">
                         <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
@@ -294,7 +290,6 @@ export const AboutView = ({ onNavigate, onOpenModal }: AboutViewProps) => {
                     </div>
                 </div>
 
-                {/* Академическая аккредитация */}
                 <div className="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="flex items-start gap-4">
                         <div className="p-3 bg-blue-50 text-school-navy rounded-2xl shrink-0">

@@ -44,9 +44,8 @@ function MainLayout() {
         setTimeout(() => {
             const targetEl = document.getElementById('program-tabs');
             if (targetEl) {
-                const headerOffset = 85;
-                const top =
-                    targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+                const headerOffset = 35;
+                const top = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
                 window.scrollTo({
                     top: Math.max(0, top),
                     behavior: 'smooth',

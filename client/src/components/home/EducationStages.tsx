@@ -88,7 +88,7 @@ export const EducationStages = ({ onSelectProgram }: EducationStagesProps) => {
                   alt={stage.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-school-navy/90 text-white text-[11px] font-bold backdrop-blur-xs">
+                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-school-navy/90 text-white text-[11px] font-bold backdrop-blur-xs">
                   {stage.badge}
                 </span>
               </div>
