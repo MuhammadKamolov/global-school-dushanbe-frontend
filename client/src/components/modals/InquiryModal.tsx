@@ -8,19 +8,15 @@ interface InquiryModalProps {
 
 export interface InquiryFormData {
     parentName: string;
-    childName: string;
     phone: string;
     grade: string;
-    academicYear: string;
 }
 
 export const InquiryModal = ({ isOpen, onClose }: InquiryModalProps) => {
     const [formData, setFormData] = useState<InquiryFormData>({
         parentName: '',
-        childName: '',
         phone: '',
         grade: 'Детский сад / Play & Learn',
-        academicYear: '2026–2027',
     });
 
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -59,10 +55,8 @@ export const InquiryModal = ({ isOpen, onClose }: InquiryModalProps) => {
         setIsSubmitted(false);
         setFormData({
             parentName: '',
-            childName: '',
             phone: '',
             grade: 'Детский сад / Play & Learn',
-            academicYear: '2026–2027',
         });
         onClose();
     };
@@ -146,26 +140,6 @@ export const InquiryModal = ({ isOpen, onClose }: InquiryModalProps) => {
 
                             <div>
                                 <label
-                                    htmlFor="childName"
-                                    className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
-                                >
-                                    Имя и Фамилия ребенка *
-                                </label>
-                                <input
-                                    type="text"
-                                    id="childName"
-                                    required
-                                    placeholder="Например: Анис Шарипов"
-                                    value={formData.childName}
-                                    onChange={e =>
-                                        setFormData({ ...formData, childName: e.target.value })
-                                    }
-                                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-school-navy focus:ring-1 focus:ring-school-navy transition-all"
-                                />
-                            </div>
-
-                            <div>
-                                <label
                                     htmlFor="phone"
                                     className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
                                 >
@@ -189,7 +163,7 @@ export const InquiryModal = ({ isOpen, onClose }: InquiryModalProps) => {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div className="pt-1">
                                 <div>
                                     <label
                                         htmlFor="grade"
@@ -218,34 +192,6 @@ export const InquiryModal = ({ isOpen, onClose }: InquiryModalProps) => {
                                             <option value="Старшая школа & IELTS (10–11 классы)">
                                                 Старшая школа (10–11 классы)
                                             </option>
-                                        </select>
-                                        <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400">
-                                            <ChevronDown size={15} aria-hidden="true" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label
-                                        htmlFor="academicYear"
-                                        className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
-                                    >
-                                        Учебный год
-                                    </label>
-                                    <div className="relative">
-                                        <select
-                                            id="academicYear"
-                                            value={formData.academicYear}
-                                            onChange={e =>
-                                                setFormData({
-                                                    ...formData,
-                                                    academicYear: e.target.value,
-                                                })
-                                            }
-                                            className="w-full appearance-none pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm text-slate-800 bg-white focus:outline-hidden focus:border-school-navy transition-all cursor-pointer"
-                                        >
-                                            <option value="2026–2027">2026–2027</option>
-                                            <option value="2027–2028">2027–2028</option>
                                         </select>
                                         <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-400">
                                             <ChevronDown size={15} aria-hidden="true" />
