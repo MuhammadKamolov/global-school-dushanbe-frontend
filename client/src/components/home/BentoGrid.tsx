@@ -1,7 +1,9 @@
 import { Trophy, Newspaper, Vote, ArrowRight, Clock, Lock } from 'lucide-react';
+import { Trans, useTranslation } from 'react-i18next';
 import { topStudents, mockArticles, mockCandidates } from '../../data/mockData';
 
 export const BentoGrid = () => {
+  const { t } = useTranslation();
   const previewTopStudents = topStudents.slice(0, 3);
 
   return (
@@ -11,17 +13,17 @@ export const BentoGrid = () => {
         <div className="mb-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2">
             <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
-              Школьная жизнь
+              {t('bento.label')}
             </span>
             <span className="px-2 py-0.5 rounded-full bg-school-navy/10 text-school-navy text-[10px] font-bold uppercase tracking-wider">
-              Скоро запуск
+              {t('bento.launchSoon')}
             </span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black text-school-navy tracking-tight mt-1">
-            Global School в движении
+            {t('bento.title')}
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-xl">
-            Академические достижения, авторские материалы учеников и честное школьное самоуправление.
+            {t('bento.lead')}
           </p>
         </div>
 
@@ -38,8 +40,8 @@ export const BentoGrid = () => {
                       <Trophy size={17} aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="text-sm sm:text-base font-bold leading-none">Гонка за IELTS</h3>
-                      <span className="text-[10px] text-slate-400">Топ-3 месяца</span>
+                      <h3 className="text-sm sm:text-base font-bold leading-none">{t('bento.ielts.title')}</h3>
+                      <span className="text-[10px] text-slate-400">{t('bento.ielts.sub')}</span>
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200/60 uppercase">
@@ -48,7 +50,7 @@ export const BentoGrid = () => {
                 </div>
 
                 <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                  Официальный экзамен IELTS — полностью за счёт школы для лидеров рейтинга.
+                  {t('bento.ielts.text')}
                 </p>
 
                 <div className="space-y-2.5">
@@ -82,9 +84,9 @@ export const BentoGrid = () => {
               </div>
 
               <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-[10px] text-slate-400">Обновляется еженедельно</span>
+                <span className="text-[10px] text-slate-400">{t('bento.ielts.updated')}</span>
                 <span className="inline-flex items-center gap-1 font-bold text-school-navy text-xs">
-                  <span>Весь рейтинг</span>
+                  <span>{t('bento.ielts.all')}</span>
                   <ArrowRight size={12} aria-hidden="true" />
                 </span>
               </div>
@@ -99,13 +101,13 @@ export const BentoGrid = () => {
                     </div>
                     <div>
                       <h3 className="text-sm sm:text-base font-bold leading-none">The Global Pulse</h3>
-                      <span className="text-[10px] text-slate-400">Школьная газета</span>
+                      <span className="text-[10px] text-slate-400">{t('bento.paper.sub')}</span>
                     </div>
                   </div>
                 </div>
 
                 <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                  Репортажи из лабораторий, интервью и клубные новости от учащихся.
+                  {t('bento.paper.text')}
                 </p>
 
                 <div className="space-y-3">
@@ -136,9 +138,9 @@ export const BentoGrid = () => {
               </div>
 
               <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-[10px] text-slate-400">Пишут сами ученики</span>
+                <span className="text-[10px] text-slate-400">{t('bento.paper.by')}</span>
                 <span className="inline-flex items-center gap-1 font-bold text-school-navy text-xs">
-                  <span>Все статьи</span>
+                  <span>{t('bento.paper.all')}</span>
                   <ArrowRight size={12} aria-hidden="true" />
                 </span>
               </div>
@@ -152,17 +154,17 @@ export const BentoGrid = () => {
                       <Vote size={17} aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="text-sm sm:text-base font-bold leading-none">Выборы президента</h3>
-                      <span className="text-[10px] text-slate-400">Самоуправление</span>
+                      <h3 className="text-sm sm:text-base font-bold leading-none">{t('bento.vote.title')}</h3>
+                      <span className="text-[10px] text-slate-400">{t('bento.vote.sub')}</span>
                     </div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 uppercase">
-                    342 голоса
+                    {t('bento.vote.count')}
                   </span>
                 </div>
 
                 <p className="text-xs text-slate-500 leading-relaxed mb-4">
-                  Голосование школьного совета: 1 подтвержденный ученик = 1 голос.
+                  {t('bento.vote.text')}
                 </p>
 
                 <div className="space-y-3">
@@ -190,9 +192,9 @@ export const BentoGrid = () => {
               </div>
 
               <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-[10px] text-slate-400">Тайное голосование</span>
+                <span className="text-[10px] text-slate-400">{t('bento.vote.secret')}</span>
                 <span className="inline-flex items-center gap-1 font-bold text-school-navy text-xs">
-                  <span>Кандидаты</span>
+                  <span>{t('bento.vote.candidates')}</span>
                   <ArrowRight size={12} aria-hidden="true" />
                 </span>
               </div>
@@ -206,16 +208,18 @@ export const BentoGrid = () => {
               </div>
 
               <span className="inline-block px-3 py-1 rounded-full bg-school-terracotta/10 text-school-terracotta text-[11px] font-bold uppercase tracking-wider mb-2.5">
-                Coming Soon · В разработке
+                {t('bento.overlay.badge')}
               </span>
 
               <h3 className="text-lg sm:text-xl font-black text-school-navy tracking-tight">
-                Цифровой кампус готовится к запуску
+                {t('bento.overlay.title')}
               </h3>
 
               <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Скоро здесь откроется портал для учеников Global School: живой рейтинг IELTS, школьная газета{' '}
-                <span className="font-semibold text-school-navy">The Global Pulse</span> и онлайн-выборы президента школы.
+                <Trans
+                  i18nKey="bento.overlay.text"
+                  components={{ b: <span className="font-semibold text-school-navy" /> }}
+                />
               </p>
             </div>
           </div>

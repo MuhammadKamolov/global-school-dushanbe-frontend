@@ -1,11 +1,10 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/home/Hero';
 import { EducationStages } from './components/home/EducationStages';
 import { BentoGrid } from './components/home/BentoGrid';
-import { InquiryModal } from './components/modals/InquiryModal';
 import { AuthModal } from './components/modals/AuthModal';
 import { AboutView } from './components/about/AboutView';
 import { EducationView, type EducationStageKey } from './components/education/EducationView';
@@ -17,17 +16,29 @@ import { StudentPortalView } from './components/portal/StudentPortalView';
 import type { TabType } from './types';
 import { AdminPortalView } from './components/admin/AdminPortalView';
 
+// Форма заявки тянет за собой справочник телефонных номеров всех стран.
+// Грузим её отдельным файлом и только когда она понадобилась, чтобы сайт открывался быстро.
+const loadInquiryModal = () => import('./components/modals/InquiryModal');
+const InquiryModal = lazy(() =>
+    loadInquiryModal().then(module => ({ default: module.InquiryModal }))
+);
+
 function MainLayout() {
     const [currentTab, setCurrentTab] = useState<TabType>('home');
     const [selectedEducationStage, setSelectedEducationStage] =
         useState<EducationStageKey>('kindergarten');
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const closeModal = useCallback(() => setIsModalOpen(false), []);
 
     useEffect(() => {
         if ('scrollRestoration' in window.history) {
             window.history.scrollRestoration = 'manual';
         }
         window.scrollTo(0, 0);
+
+        // Пока человек читает страницу, тихо подгружаем форму: к нажатию на кнопку она уже готова.
+        const timer = window.setTimeout(() => void loadInquiryModal(), 2000);
+        return () => window.clearTimeout(timer);
     }, []);
 
     const handleNavigate = (tab: TabType) => {
@@ -116,7 +127,11 @@ function MainLayout() {
                 onOpenModal={() => setIsModalOpen(true)}
             />
 
-            <InquiryModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+            {isModalOpen && (
+                <Suspense fallback={null}>
+                    <InquiryModal onClose={closeModal} />
+                </Suspense>
+            )}
             <AuthModal />
         </div>
     );

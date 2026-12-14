@@ -22,15 +22,8 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  // Для тестирования можно переключать начальное состояние: роль 'student' или 'admin'
-  const [user, setUser] = useState<AuthUser | null>({
-    id: 104,
-    name: 'Алишер Назаров',
-    grade: '11-«Б»',
-    role: 'student',
-    ieltsScore: 8.0,
-    points: 880,
-  });
+  // Настоящего входа пока нет, поэтому посетитель сайта — всегда гость.
+  const [user, setUser] = useState<AuthUser | null>(null);
 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 

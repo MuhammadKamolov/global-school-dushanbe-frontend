@@ -15,3 +15,74 @@
     overflow-x: hidden;
   }
 }
+
+/* Поле телефона в форме заявки (react-phone-number-input) в стиле остальных полей */
+@layer components {
+  .inquiry-phone {
+    --PhoneInput-color--focus: var(--color-school-navy);
+    --PhoneInputCountryFlag-borderColor: rgb(15 23 42 / 0.15);
+    --PhoneInputCountrySelect-marginRight: 0.6em;
+
+    width: 100%;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--color-slate-200);
+    border-radius: var(--radius-xl);
+    background-color: #fff;
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+
+  .inquiry-phone:focus-within {
+    border-color: var(--color-school-navy);
+    box-shadow: 0 0 0 1px var(--color-school-navy);
+  }
+
+  .inquiry-phone--invalid,
+  .inquiry-phone--invalid:focus-within {
+    border-color: var(--color-red-500);
+    box-shadow: 0 0 0 1px var(--color-red-500);
+  }
+
+  .inquiry-phone .PhoneInputInput {
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-slate-800);
+    font-size: var(--text-xs);
+  }
+
+  .inquiry-phone .PhoneInputInput::placeholder {
+    color: var(--color-slate-400);
+  }
+
+  @media (width >= 40rem) {
+    .inquiry-phone .PhoneInputInput {
+      font-size: var(--text-sm);
+    }
+  }
+}
+
+/*
+ * Первый экран главной страницы занимает всё место под шапкой — без полоски следующего блока.
+ * --header-h — высота шапки сайта (Header.tsx): 65px на телефоне, 81px с 640px,
+ * 126px с 1280px, когда под логотипом появляется строка меню.
+ */
+@layer components {
+  .hero-frame {
+    --header-h: 65px;
+    height: calc(100vh - var(--header-h));
+    /* svh — высота экрана без адресной строки телефона; старые браузеры берут строку выше */
+    height: calc(100svh - var(--header-h));
+  }
+
+  @media (min-width: 40rem) {
+    .hero-frame {
+      --header-h: 81px;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .hero-frame {
+      --header-h: 126px;
+    }
+  }
+}

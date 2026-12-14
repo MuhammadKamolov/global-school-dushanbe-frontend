@@ -1,4 +1,5 @@
 import { MapPin, Phone, Mail, Clock, ArrowUpRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { TabType } from '../../types';
 import type { EducationStageKey } from '../education/EducationView';
 
@@ -8,7 +9,11 @@ interface FooterProps {
     onOpenModal: () => void;
 }
 
+const PROGRAM_KEYS: EducationStageKey[] = ['kindergarten', 'primary', 'middle', 'high'];
+
 export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps) => {
+    const { t } = useTranslation();
+
     const handleNav = (tab: TabType) => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         onNavigate(tab);
@@ -29,12 +34,10 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
 
                         <div className="space-y-1.5 max-w-sm">
                             <p className="text-sm font-bold text-white tracking-tight">
-                                Образование, которому доверяют.
+                                {t('footer.tagline')}
                             </p>
                             <p className="text-xs text-slate-300 leading-relaxed">
-                                Частная школа и детский сад в Душанбе. Единая образовательная среда
-                                от первых открытий до окончания школы — с вниманием к каждому
-                                ребёнку, его интересам и будущему.
+                                {t('footer.about')}
                             </p>
                         </div>
 
@@ -101,7 +104,7 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
 
                     <div className="lg:col-span-2">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-school-ice mb-4">
-                            Навигация
+                            {t('footer.navTitle')}
                         </h4>
                         <ul className="space-y-2.5 text-xs text-slate-300">
                             <li>
@@ -110,7 +113,7 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                                     onClick={() => handleNav('home')}
                                     className="hover:text-white transition-colors cursor-pointer"
                                 >
-                                    Главная страница
+                                    {t('footer.navHome')}
                                 </button>
                             </li>
                             <li>
@@ -119,7 +122,7 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                                     onClick={() => handleNav('about')}
                                     className="hover:text-white transition-colors cursor-pointer"
                                 >
-                                    О нас
+                                    {t('footer.navAbout')}
                                 </button>
                             </li>
                             <li>
@@ -128,25 +131,25 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                                     onClick={() => handleNav('admissions')}
                                     className="hover:text-white transition-colors cursor-pointer"
                                 >
-                                    Поступление и гранты
+                                    {t('footer.navAdmissions')}
                                 </button>
                             </li>
                             <li className="flex items-center gap-2 text-slate-400 cursor-not-allowed select-none">
-                                <span>Школьная газета</span>
+                                <span>{t('footer.navNewspaper')}</span>
                                 <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded-full bg-white/10 text-school-ice">
-                                    Скоро
+                                    {t('common.soon')}
                                 </span>
                             </li>
                             <li className="flex items-center gap-2 text-slate-400 cursor-not-allowed select-none">
-                                <span>Рейтинг IELTS</span>
+                                <span>{t('footer.navLeaderboard')}</span>
                                 <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded-full bg-white/10 text-school-ice">
-                                    Скоро
+                                    {t('common.soon')}
                                 </span>
                             </li>
                             <li className="flex items-center gap-2 text-slate-400 cursor-not-allowed select-none">
-                                <span>Выборы президента</span>
+                                <span>{t('footer.navElections')}</span>
                                 <span className="px-1.5 py-0.5 text-[9px] font-bold uppercase rounded-full bg-white/10 text-school-ice">
-                                    Скоро
+                                    {t('common.soon')}
                                 </span>
                             </li>
                         </ul>
@@ -154,56 +157,31 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
 
                     <div className="lg:col-span-3">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-school-ice mb-4">
-                            Программы
+                            {t('footer.programsTitle')}
                         </h4>
                         <ul className="space-y-2.5 text-xs text-slate-300">
-                            <li>
-                                <button
-                                    type="button"
-                                    onClick={() => onSelectProgram('kindergarten')}
-                                    className="hover:text-white transition-colors cursor-pointer text-left"
-                                >
-                                    Детский сад Global Kids · 2–6 лет
-                                </button>
-                            </li>
-                            <li>
-                                <button
-                                    type="button"
-                                    onClick={() => onSelectProgram('primary')}
-                                    className="hover:text-white transition-colors cursor-pointer text-left"
-                                >
-                                    Начальная школа · 1–4 классы
-                                </button>
-                            </li>
-                            <li>
-                                <button
-                                    type="button"
-                                    onClick={() => onSelectProgram('middle')}
-                                    className="hover:text-white transition-colors cursor-pointer text-left"
-                                >
-                                    Средняя школа · 5–8 классы
-                                </button>
-                            </li>
-                            <li>
-                                <button
-                                    type="button"
-                                    onClick={() => onSelectProgram('high')}
-                                    className="hover:text-white transition-colors cursor-pointer text-left"
-                                >
-                                    Профильные классы · 9–11 классы
-                                </button>
-                            </li>
+                            {PROGRAM_KEYS.map(key => (
+                                <li key={key}>
+                                    <button
+                                        type="button"
+                                        onClick={() => onSelectProgram(key)}
+                                        className="hover:text-white transition-colors cursor-pointer text-left"
+                                    >
+                                        {t(`programs.${key}.name`)} · {t(`programs.${key}.ages`)}
+                                    </button>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
                     <div className="lg:col-span-3 space-y-3">
                         <h4 className="text-xs font-bold uppercase tracking-wider text-school-ice mb-4">
-                            Контакты
+                            {t('footer.contactsTitle')}
                         </h4>
                         <div className="space-y-2.5 text-xs text-slate-300">
                             <div className="flex items-start gap-2.5">
                                 <MapPin className="w-4 h-4 text-school-terracotta shrink-0 mt-0.5" />
-                                <span>г. Душанбе, Республика Таджикистан</span>
+                                <span>{t('footer.address')}</span>
                             </div>
                             <div className="flex items-start gap-2.5">
                                 <Phone className="w-4 h-4 text-school-terracotta shrink-0 mt-0.5" />
@@ -233,7 +211,7 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                             </div>
                             <div className="flex items-center gap-2.5">
                                 <Clock className="w-4 h-4 text-school-terracotta shrink-0" />
-                                <span>Пн – Сб: 08:00 – 17:00</span>
+                                <span>{t('footer.hours')}</span>
                             </div>
                         </div>
 
@@ -241,9 +219,9 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                             <button
                                 type="button"
                                 onClick={onOpenModal}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-xs font-bold rounded-full transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-xs font-bold uppercase rounded-full transition-colors cursor-pointer"
                             >
-                                <span>ЗАПИСАТЬСЯ НА ВИЗИТ</span>
+                                <span>{t('footer.visit')}</span>
                                 <ArrowUpRight className="w-3.5 h-3.5" />
                             </button>
                         </div>
@@ -251,10 +229,10 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                 </div>
 
                 <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
-                    <p>© {new Date().getFullYear()} Global School Dushanbe. Все права защищены.</p>
+                    <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
                     <div className="flex items-center gap-4">
-                        <span>Лицензия Министерства образования РТ</span>
-                        <span>Политика конфиденциальности</span>
+                        <span>{t('footer.license')}</span>
+                        <span>{t('footer.privacy')}</span>
                     </div>
                 </div>
             </div>

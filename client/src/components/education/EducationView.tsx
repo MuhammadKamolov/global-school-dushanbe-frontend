@@ -8,6 +8,7 @@ import {
     Globe,
     Palette,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { TabType } from '../../types';
 
 export type EducationStageKey = 'kindergarten' | 'primary' | 'middle' | 'high';
@@ -19,129 +20,8 @@ interface EducationViewProps {
     onSelectStage: (stage: EducationStageKey) => void;
 }
 
-interface ProgramDetail {
-    key: EducationStageKey;
-    tabLabel: string;
-    ageBadge: string;
-    title: string;
-    description: string;
-    subjects: string[];
-    schedule: { time: string; activity: string }[];
-    outcomes: string[];
-}
-
-const PROGRAMS: Record<EducationStageKey, ProgramDetail> = {
-    kindergarten: {
-        key: 'kindergarten',
-        tabLabel: 'Детский сад Global Kids · 2–6 лет',
-        ageBadge: '2–6 лет',
-        title: 'Время первых открытий',
-        description:
-            'Закладываем основу будущих знаний и самостоятельности. Учимся через игру — Learn & Play, знакомимся с английским, пробуем новое в кружках и секциях. Заботливые педагоги помогают подготовиться к школе в знакомой, безопасной среде.',
-        subjects: [
-            'English Communication Lab (Learn & Play)',
-            'Развитие речи и подготовка к чтению',
-            'Занимательная логика и математика',
-            'Творческая мастерская, музыка и ритмика',
-            'Сенсорное и эмоциональное развитие',
-            'Спортивные игры и физкультура',
-        ],
-        schedule: [
-            { time: '08:00 – 09:00', activity: 'Встреча детей, утренняя зарядка и завтрак' },
-            { time: '09:00 – 11:30', activity: 'Игровые занятия Learn & Play и английский' },
-            { time: '11:30 – 13:00', activity: 'Прогулка на закрытой территории и обед' },
-            { time: '13:00 – 15:00', activity: 'Дневной сон и спокойные игры' },
-            { time: '15:00 – 17:00', activity: 'Полдник, творческие кружки и чтение' },
-        ],
-        outcomes: [
-            'Естественное восприятие английской речи на слух к первому классу',
-            'Самостоятельность, уверенность и умение дружить в коллективе',
-            'Мягкая адаптация к школьному режиму без стресса',
-        ],
-    },
-    primary: {
-        key: 'primary',
-        tabLabel: 'Начальная школа · 1–4 классы',
-        ageBadge: '1–4 классы',
-        title: 'Время поверить в свои силы',
-        description:
-            'Развиваем математическое мышление, грамотную речь и навыки общения на английском. Учимся разбираться в заданиях, объяснять свои решения и работать самостоятельно.',
-        subjects: [
-            'Математика и олимпиадная логика',
-            'Русский, таджикский и английский языки',
-            'Cambridge Primary English & Science',
-            'Окружающий мир и проектные исследования',
-            'Информатика и основы алгоритмики',
-            'Шахматы, спорт и художественная студия',
-        ],
-        schedule: [
-            { time: '08:00 – 08:30', activity: 'Утренний сбор, завтрак и настрой на день' },
-            { time: '08:30 – 12:30', activity: 'Основные академические уроки и английский' },
-            { time: '12:30 – 13:30', activity: 'Горячий обед и активная перемена на воздухе' },
-            { time: '13:30 – 15:30', activity: 'Выполнение домашних заданий с тьютором' },
-            { time: '15:30 – 17:00', activity: 'Полдник, кружки и спортивные секции' },
-        ],
-        outcomes: [
-            'Прочная база по математике, чтению и грамотному письму',
-            'Уверенное общение на английском языке на базовом уровне',
-            'Навык самостоятельной работы с учебными задачами',
-        ],
-    },
-    middle: {
-        key: 'middle',
-        tabLabel: 'Средняя школа · 5–8 классы',
-        ageBadge: '5–8 классы',
-        title: 'Время открывать свои возможности',
-        description:
-            'Углубляем знания и применяем их в проектах и практических задачах. Учимся общаться на иностранных языках, пробуем себя в кружках и спорте, находим свои сильные стороны.',
-        subjects: [
-            'Алгебра, геометрия и прикладная математика',
-            'Физика, химия и биология с лабораторными',
-            'Углублённый английский + второй иностранный',
-            'Программирование (Python) и робототехника',
-            'История, география и критическое мышление',
-            'Дебатный клуб, олимпиадная подготовка и спорт',
-        ],
-        schedule: [
-            { time: '08:00 – 13:15', activity: 'Академические блоки и лабораторные практикумы' },
-            { time: '13:15 – 14:00', activity: 'Обед и отдых в кампусе' },
-            { time: '14:00 – 15:30', activity: 'Проектная работа и консультации с педагогами' },
-            { time: '15:30 – 17:00', activity: 'Клубы по интересам, дебаты, IT и спорт' },
-        ],
-        outcomes: [
-            'Умение защищать собственные исследовательские проекты',
-            'Уровень английского B1–B2 и участие в предметных олимпиадах',
-            'Понимание своих сильных сторон перед выбором профиля',
-        ],
-    },
-    high: {
-        key: 'high',
-        tabLabel: 'Профильные классы · 9–11 классы',
-        ageBadge: '9–11 классы',
-        title: 'Время узнать себя и выбрать свой путь',
-        description:
-            'Профориентация и больше времени на предметы выбранного направления. Подготовка к IELTS, SAT и поступлению в зарубежные университеты. Увлекательные факультативы на выбор.',
-        subjects: [
-            'Интенсивная подготовка к IELTS (целевой балл 7.0+)',
-            'Подготовка к SAT / предметным экзаменам',
-            'Профильные модули: STEM, IT, Экономика и Бизнес, Гуманитарный',
-            'Академическое письмо и подготовка мотивационных эссе',
-            'Профориентация и сопровождение поступления в вузы',
-            'Элективные курсы и факультативы по выбору ученика',
-        ],
-        schedule: [
-            { time: '08:00 – 13:30', activity: 'Профильные предметы и языковые интенсивы' },
-            { time: '13:30 – 14:15', activity: 'Обед и общение с кураторами' },
-            { time: '14:15 – 16:00', activity: 'Практикумы IELTS / SAT и пробные тестирования' },
-            { time: '16:00 – 17:00', activity: 'Индивидуальные консультации по поступлению' },
-        ],
-        outcomes: [
-            'Официальный сертификат IELTS и готовое портфолио абитуриента',
-            'Осознанный выбор профессии и университета мечты',
-            'Поступление в ведущие вузы Таджикистана, СНГ, Европы, США и Азии',
-        ],
-    },
-};
+// Тексты программ лежат в переводах (programs.*).
+const STAGE_KEYS: EducationStageKey[] = ['kindergarten', 'primary', 'middle', 'high'];
 
 export const EducationView = ({
     onNavigate,
@@ -149,7 +29,8 @@ export const EducationView = ({
     selectedStage,
     onSelectStage,
 }: EducationViewProps) => {
-    const currentProgram = PROGRAMS[selectedStage];
+    const { t } = useTranslation();
+    const currentProgram = t(`programs.${selectedStage}`, { returnObjects: true });
 
     return (
         <div className="bg-slate-50 min-h-screen">
@@ -158,17 +39,15 @@ export const EducationView = ({
                     <div className="max-w-3xl">
                         <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-school-ice text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-4">
                             <span className="w-1.5 h-1.5 rounded-full bg-school-terracotta shrink-0" />
-                            <span>Академическая система</span>
+                            <span>{t('education.badge')}</span>
                         </span>
 
                         <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12]">
-                            Образовательные программы
+                            {t('education.title')}
                         </h1>
 
                         <p className="mt-3.5 text-xs sm:text-base text-slate-300 leading-[1.45]">
-                            Непрерывный образовательный маршрут от раннего детства до выпуска из 11
-                            класса. Каждая ступень плавно готовит ребёнка к следующему
-                            академическому уровню без разрывов в программе.
+                            {t('education.lead')}
                         </p>
 
                         <div className="mt-6 flex flex-wrap gap-3">
@@ -177,7 +56,7 @@ export const EducationView = ({
                                 onClick={onOpenModal}
                                 className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap"
                             >
-                                <span>Подобрать программу для ребёнка</span>
+                                <span>{t('education.cta')}</span>
                                 <ArrowRight className="w-4 h-4 shrink-0" />
                             </button>
                         </div>
@@ -187,8 +66,7 @@ export const EducationView = ({
 
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
                 <div id="program-tabs" className="flex flex-wrap gap-2 mb-5">
-                    {(Object.keys(PROGRAMS) as EducationStageKey[]).map(key => {
-                        const prog = PROGRAMS[key];
+                    {STAGE_KEYS.map(key => {
                         const isActive = selectedStage === key;
                         return (
                             <button
@@ -201,7 +79,7 @@ export const EducationView = ({
                                         : 'bg-white text-slate-600 hover:text-school-navy border border-slate-200 hover:border-slate-300'
                                 }`}
                             >
-                                {prog.tabLabel}
+                                {t(`programs.${key}.name`)} · {t(`programs.${key}.ages`)}
                             </button>
                         );
                     })}
@@ -212,11 +90,11 @@ export const EducationView = ({
                         <div className="max-w-3xl">
                             <div className="flex flex-wrap items-center gap-2.5 mb-1.5">
                                 <span className="inline-block px-2.5 py-0.5 rounded-md bg-school-ice/50 text-school-navy text-[10px] font-extrabold tracking-wider uppercase">
-                                    Возрастная категория: {currentProgram.ageBadge}
+                                    {t('education.ageCategory', { ages: currentProgram.ages })}
                                 </span>
                             </div>
                             <h2 className="text-xl sm:text-2xl font-black text-school-navy tracking-tight">
-                                {currentProgram.title}
+                                {currentProgram.tagline}
                             </h2>
                             <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
                                 {currentProgram.description}
@@ -228,7 +106,7 @@ export const EducationView = ({
                         <div>
                             <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-school-navy mb-2.5">
                                 <BookOpen className="w-3.5 h-3.5 text-school-terracotta" />
-                                <span>Ключевые дисциплины</span>
+                                <span>{t('education.subjects')}</span>
                             </div>
                             <ul className="space-y-1.5">
                                 {currentProgram.subjects.map(subject => (
@@ -247,7 +125,7 @@ export const EducationView = ({
                         <div>
                             <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-school-navy mb-2.5">
                                 <Clock className="w-3.5 h-3.5 text-school-terracotta" />
-                                <span>Распорядок полного дня</span>
+                                <span>{t('education.schedule')}</span>
                             </div>
                             <div className="space-y-2">
                                 {currentProgram.schedule.map(item => (
@@ -270,7 +148,7 @@ export const EducationView = ({
                             <div>
                                 <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-school-navy mb-2.5">
                                     <Sparkles className="w-3.5 h-3.5 text-school-terracotta" />
-                                    <span>Результаты ступени</span>
+                                    <span>{t('education.outcomes')}</span>
                                 </div>
                                 <ul className="space-y-2">
                                     {currentProgram.outcomes.map(outcome => (
@@ -288,10 +166,10 @@ export const EducationView = ({
                             <div className="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
                                 <div>
                                     <p className="text-xs font-bold text-school-navy">
-                                        Знакомство со школой
+                                        {t('education.introTitle')}
                                     </p>
                                     <p className="text-[11px] text-slate-500">
-                                        Экскурсия по кампусу и консультация
+                                        {t('education.introText')}
                                     </p>
                                 </div>
                                 <button
@@ -299,7 +177,7 @@ export const EducationView = ({
                                     onClick={onOpenModal}
                                     className="px-3.5 py-2 bg-school-navy hover:bg-school-navy-dark text-white text-[11px] font-bold rounded-lg transition-colors cursor-pointer shrink-0"
                                 >
-                                    Записаться
+                                    {t('education.introCta')}
                                 </button>
                             </div>
                         </div>
@@ -309,37 +187,34 @@ export const EducationView = ({
                 <div id="clubs-section" className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div className="bg-white p-5 rounded-2xl border border-slate-200">
                         <Globe className="w-5 h-5 text-school-terracotta mb-2.5" />
-                        <h3 className="text-sm font-bold text-school-navy">Билингвальная среда</h3>
+                        <h3 className="text-sm font-bold text-school-navy">{t('education.bilingualTitle')}</h3>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                            Ежедневная языковая практика, разговорные клубы и подготовка к
-                            международным сертификатам Cambridge и IELTS.
+                            {t('education.bilingualText')}
                         </p>
                     </div>
                     <div className="bg-white p-5 rounded-2xl border border-slate-200">
                         <Palette className="w-5 h-5 text-school-terracotta mb-2.5" />
                         <h3 className="text-sm font-bold text-school-navy">
-                            Кружки и секции внутри дня
+                            {t('education.clubsTitle')}
                         </h3>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                            Робототехника, программирование, шахматы, дебаты, творчество и спорт —
-                            без необходимости возить ребёнка по городу вечером.
+                            {t('education.clubsText')}
                         </p>
                     </div>
                     <div className="bg-white p-5 rounded-2xl border border-slate-200">
                         <Award className="w-5 h-5 text-school-terracotta mb-2.5" />
                         <h3 className="text-sm font-bold text-school-navy">
-                            Условия поступления и гранты
+                            {t('education.grantsTitle')}
                         </h3>
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                            Узнайте об этапах зачисления, стипендиях для талантливых учеников и
-                            грантах на сдачу IELTS.
+                            {t('education.grantsText')}
                         </p>
                         <button
                             type="button"
                             onClick={() => onNavigate('admissions')}
                             className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-school-terracotta hover:underline cursor-pointer"
                         >
-                            <span>Перейти в раздел «Поступление»</span>
+                            <span>{t('education.grantsLink')}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                     </div>

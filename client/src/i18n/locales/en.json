@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "title": "Global School Dushanbe — Private international school and kindergarten (grades 1–11)"
+  },
+  "common": {
+    "soon": "Soon",
+    "ecosystemAccent": "One learning ecosystem",
+    "ecosystemRest": "from early childhood to admission to the world's leading\u00a0universities."
+  },
+  "programs": {
+    "kindergarten": {
+      "name": "Global Kids Kindergarten",
+      "ages": "ages 2–6",
+      "tagline": "A time of first discoveries",
+      "description": "We lay the foundation for future knowledge and independence. Children learn through play — Learn & Play — get to know English and try new things in clubs and activities. Caring teachers help them get ready for school in a familiar, safe environment.",
+      "subjects": [
+        "English Communication Lab (Learn & Play)",
+        "Speech development and reading readiness",
+        "Fun logic and maths",
+        "Art workshop, music and rhythm",
+        "Sensory and emotional development",
+        "Sports games and physical education"
+      ],
+      "schedule": [
+        { "time": "08:00 – 09:00", "activity": "Arrival, morning exercises and breakfast" },
+        { "time": "09:00 – 11:30", "activity": "Learn & Play sessions and English" },
+        { "time": "11:30 – 13:00", "activity": "Outdoor time on the secure grounds and lunch" },
+        { "time": "13:00 – 15:00", "activity": "Nap and quiet play" },
+        { "time": "15:00 – 17:00", "activity": "Afternoon snack, creative clubs and reading" }
+      ],
+      "outcomes": [
+        "Natural listening comprehension of English by first grade",
+        "Independence, confidence and the ability to make friends in a group",
+        "A gentle, stress-free transition to the school routine"
+      ]
+    },
+    "primary": {
+      "name": "Primary School",
+      "ages": "grades 1–4",
+      "tagline": "A time to believe in yourself",
+      "description": "We develop mathematical thinking, literate speech and communication skills in English. Children learn to understand tasks, explain their solutions and work independently.",
+      "subjects": [
+        "Mathematics and olympiad logic",
+        "Russian, Tajik and English",
+        "Cambridge Primary English & Science",
+        "The world around us and project research",
+        "Computer science and basics of algorithms",
+        "Chess, sports and art studio"
+      ],
+      "schedule": [
+        { "time": "08:00 – 08:30", "activity": "Morning assembly, breakfast and getting ready for the day" },
+        { "time": "08:30 – 12:30", "activity": "Core academic lessons and English" },
+        { "time": "12:30 – 13:30", "activity": "Hot lunch and an active outdoor break" },
+        { "time": "13:30 – 15:30", "activity": "Homework time with a tutor" },
+        { "time": "15:30 – 17:00", "activity": "Afternoon snack, clubs and sports" }
+      ],
+      "outcomes": [
+        "A solid foundation in maths, reading and writing",
+        "Confident basic communication in English",
+        "The skill of working independently on learning tasks"
+      ]
+    },
+    "middle": {
+      "name": "Middle School",
+      "ages": "grades 5–8",
+      "tagline": "A time to discover your potential",
+      "description": "We deepen knowledge and apply it in projects and practical tasks. Students learn to communicate in foreign languages, try themselves in clubs and sports, and find their strengths.",
+      "subjects": [
+        "Algebra, geometry and applied mathematics",
+        "Physics, chemistry and biology with lab work",
+        "Advanced English + a second foreign language",
+        "Programming (Python) and robotics",
+        "History, geography and critical thinking",
+        "Debate club, olympiad preparation and sports"
+      ],
+      "schedule": [
+        { "time": "08:00 – 13:15", "activity": "Academic blocks and lab sessions" },
+        { "time": "13:15 – 14:00", "activity": "Lunch and rest on campus" },
+        { "time": "14:00 – 15:30", "activity": "Project work and consultations with teachers" },
+        { "time": "15:30 – 17:00", "activity": "Interest clubs, debates, IT and sports" }
+      ],
+      "outcomes": [
+        "The ability to present and defend their own research projects",
+        "B1–B2 English and participation in subject olympiads",
+        "A clear understanding of their strengths before choosing a track"
+      ]
+    },
+    "high": {
+      "name": "Specialised Classes",
+      "ages": "grades 9–11",
+      "tagline": "A time to know yourself and choose your path",
+      "description": "Career guidance and more time for subjects in the chosen track. Preparation for IELTS, SAT and admission to universities abroad. Engaging electives to choose from.",
+      "subjects": [
+        "Intensive IELTS preparation (target score 7.0+)",
+        "Preparation for SAT / subject exams",
+        "Track modules: STEM, IT, Economics & Business, Humanities",
+        "Academic writing and personal statement preparation",
+        "Career guidance and university admission support",
+        "Elective courses of the student's choice"
+      ],
+      "schedule": [
+        { "time": "08:00 – 13:30", "activity": "Track subjects and language intensives" },
+        { "time": "13:30 – 14:15", "activity": "Lunch and time with mentors" },
+        { "time": "14:15 – 16:00", "activity": "IELTS / SAT workshops and mock tests" },
+        { "time": "16:00 – 17:00", "activity": "One-to-one admission consultations" }
+      ],
+      "outcomes": [
+        "An official IELTS certificate and a ready applicant portfolio",
+        "A well-considered choice of profession and dream university",
+        "Admission to leading universities in Tajikistan, the CIS, Europe, the USA and Asia"
+      ]
+    }
+  },
+  "header": {
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "education": "Education",
+      "admissions": "Admissions",
+      "newspaper": "School Newspaper",
+      "leaderboard": "IELTS Ranking",
+      "elections": "Elections"
+    },
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Site language",
+    "apply": "Apply",
+    "comingSoonHint": "This section is launching soon",
+    "cabinet": "Account",
+    "demoMode": "View mode (Demo)",
+    "studentProfile": "My student profile",
+    "adminPanel": "Admin panel",
+    "loginAsStudent": "Sign in as Student (Alisher)",
+    "loginAsAdmin": "Sign in as Administrator",
+    "logout": "Sign out (Guest mode)",
+    "accountLabel": "Personal account:",
+    "studentCabinet": "Student account",
+    "adminShort": "Admin panel"
+  },
+  "footer": {
+    "tagline": "Education you can trust.",
+    "about": "A private school and kindergarten in Dushanbe. One learning environment from first discoveries to graduation — with attention to every child, their interests and their future.",
+    "navTitle": "Navigation",
+    "navHome": "Home page",
+    "navAbout": "About us",
+    "navAdmissions": "Admissions and grants",
+    "navNewspaper": "School newspaper",
+    "navLeaderboard": "IELTS ranking",
+    "navElections": "Presidential elections",
+    "programsTitle": "Programmes",
+    "contactsTitle": "Contacts",
+    "address": "Dushanbe, Republic of Tajikistan",
+    "hours": "Mon – Sat: 08:00 – 17:00",
+    "visit": "Book a visit",
+    "rights": "© {{year}} Global School Dushanbe. All rights reserved.",
+    "license": "Licensed by the Ministry of Education of Tajikistan",
+    "privacy": "Privacy policy"
+  },
+  "hero": {
+    "imageAlt": "The Global School international school building in Dushanbe",
+    "badge": "Dushanbe · Private school and kindergarten · Grades 1–11",
+    "titleAccent": "education you can trust.",
+    "promise": "We give your child a strong start in adult\u00a0life.",
+    "ctaInterview": "Book an interview",
+    "ctaPrograms": "Choose a programme ↓"
+  },
+  "stages": {
+    "label": "Education",
+    "title": "Stages of education",
+    "more": "Learn more"
+  },
+  "bento": {
+    "label": "School life",
+    "launchSoon": "Launching soon",
+    "title": "Global School in motion",
+    "lead": "Academic achievements, student-written stories and fair school self-government.",
+    "ielts": {
+      "title": "The IELTS race",
+      "sub": "Top 3 of the month",
+      "text": "The official IELTS exam — fully paid by the school for the ranking leaders.",
+      "updated": "Updated weekly",
+      "all": "Full ranking"
+    },
+    "paper": {
+      "sub": "School newspaper",
+      "text": "Reports from the labs, interviews and club news written by students.",
+      "by": "Written by students",
+      "all": "All articles"
+    },
+    "vote": {
+      "title": "Presidential elections",
+      "sub": "Self-government",
+      "count": "342 votes",
+      "text": "School council vote: 1 verified student = 1 vote.",
+      "secret": "Secret ballot",
+      "candidates": "Candidates"
+    },
+    "overlay": {
+      "badge": "Coming soon · In development",
+      "title": "The digital campus is getting ready to launch",
+      "text": "A portal for Global School students will open here soon: a live IELTS ranking, the school newspaper <b>The Global Pulse</b> and online elections for school president."
+    }
+  },
+  "about": {
+    "license": "Licensed by the Ministry of Education and Science of Tajikistan",
+    "title": "Academic tradition and an international outlook",
+    "lead": "Global School was created as a place where academic rigour meets genuine curiosity. We prepare graduates who can compete confidently for scholarships at the world's best universities.",
+    "ctaOpenDay": "Sign up for the open day",
+    "ctaCurriculum": "Curricula",
+    "stats": [
+      { "label": "Ratio", "note": "Teachers to students" },
+      { "label": "Average IELTS score", "note": "Graduating class 2025–2026" },
+      { "label": "Admission", "note": "To accredited universities worldwide" },
+      { "label": "Courses and clubs", "note": "Included in the full day" }
+    ],
+    "facultyLabel": "Expertise",
+    "facultyTitle": "Teachers and academic mentors",
+    "facultyLead": "International examiners, authors of research programmes and certified Cambridge trainers.",
+    "experience": "Experience: {{value}}",
+    "faculty": [
+      {
+        "name": "Dr Alistair Vance",
+        "role": "Academic Director",
+        "degree": "PhD in Educational Leadership, University of Cambridge",
+        "certifications": ["IB Senior Examiner", "Delta Cambridge"],
+        "experience": "18 years in international schools across Europe and Asia",
+        "avatarText": "AV"
+      },
+      {
+        "name": "Shahnoza Ismoilova",
+        "role": "Head of STEM and Exact Sciences",
+        "degree": "MSc in Applied Mathematics (Moscow State University / Bristol)",
+        "certifications": ["National olympiad coach", "STEM Pedagogy Certificate"],
+        "experience": "12 years coaching national olympiad medallists",
+        "avatarText": "SI"
+      },
+      {
+        "name": "David Miller",
+        "role": "IELTS & Academic English Programme Coordinator",
+        "degree": "MA Applied Linguistics, University of Edinburgh",
+        "certifications": ["Official IELTS Examiner", "CELTA Trainer"],
+        "experience": "14 years preparing students for Band 7.5–9.0",
+        "avatarText": "DM"
+      },
+      {
+        "name": "Farhod Rahimov",
+        "role": "Robotics and IT Lab Supervisor",
+        "degree": "BSc Computer Science, KAIST",
+        "certifications": ["Arduino Master Certified", "WRO Mentor"],
+        "experience": "8 years of project work and hackathons",
+        "avatarText": "FR"
+      }
+    ],
+    "campusLabel": "Environment",
+    "campusTitle": "The campus in Dushanbe",
+    "facilities": [
+      {
+        "title": "Physics and biotechnology laboratories",
+        "description": "Equipped with digital microscopes, spectrometers and safe stations for hands-on research."
+      },
+      {
+        "title": "Media centre and academic library",
+        "description": "More than 6,000 titles in English, Tajik and Russian, plus access to JSTOR online databases."
+      },
+      {
+        "title": "Indoor sports complex",
+        "description": "A multi-purpose hall for basketball, volleyball and gymnastics with professional shock-absorbing flooring."
+      }
+    ],
+    "complianceTitle": "National and international standards",
+    "complianceText": "The school operates under a licence from the Ministry of Education and Science of the Republic of Tajikistan. Graduates receive an official state certificate of general secondary education as well as an international IELTS certificate of language proficiency.",
+    "complianceCta": "Request documents"
+  },
+  "education": {
+    "badge": "Academic system",
+    "title": "Educational programmes",
+    "lead": "A continuous learning path from early childhood to graduation from grade 11. Each stage smoothly prepares the child for the next academic level, with no gaps in the curriculum.",
+    "cta": "Find a programme for your child",
+    "ageCategory": "Age group: {{ages}}",
+    "subjects": "Key subjects",
+    "schedule": "Full-day schedule",
+    "outcomes": "Stage outcomes",
+    "introTitle": "Get to know the school",
+    "introText": "Campus tour and consultation",
+    "introCta": "Sign up",
+    "bilingualTitle": "Bilingual environment",
+    "bilingualText": "Daily language practice, conversation clubs and preparation for the Cambridge and IELTS international certificates.",
+    "clubsTitle": "Clubs and activities within the day",
+    "clubsText": "Robotics, programming, chess, debates, arts and sports — with no need to drive your child around the city in the evening.",
+    "grantsTitle": "Admission terms and grants",
+    "grantsText": "Learn about the enrolment stages, scholarships for talented students and grants for taking IELTS.",
+    "grantsLink": "Go to Admissions"
+  },
+  "admissions": {
+    "badge": "Admissions 2026–2027",
+    "title": "Admission to Global School",
+    "lead": "We are building a community of curious explorers, future leaders and innovators. Learn more about the selection stages and book a personal consultation.",
+    "cta": "Apply for admission",
+    "processLabel": "Procedure",
+    "processTitle": "4 simple steps to enrolment",
+    "steps": [
+      {
+        "title": "Submit an online application",
+        "description": "Fill in the online form on the website or contact the school's admissions office by phone or WhatsApp."
+      },
+      {
+        "title": "Personal tour",
+        "description": "A campus visit: see the classrooms, science labs and canteen, and meet the teaching staff."
+      },
+      {
+        "title": "Comprehensive assessment",
+        "description": "An assessment of English level and mathematical logic, plus an interview with the school psychologist."
+      },
+      {
+        "title": "Signing the agreement",
+        "description": "Signing the documents, setting up the student's personal file and issuing access to the school's online account."
+      }
+    ],
+    "standardsLabel": "Standards",
+    "standardsTitle": "What the full-day programme includes",
+    "standards": [
+      {
+        "title": "Bilingual environment",
+        "text": "Daily language practice with accredited teachers and native speakers."
+      },
+      {
+        "title": "Three meals a day",
+        "text": "A balanced menu designed around children's physiological needs."
+      },
+      {
+        "title": "Courses & Clubs",
+        "text": "Robotics, lab workshops, the debate club and sports — at no extra charge."
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faqLead": "Answers to parents' key questions about admission and study.",
+    "faqs": [
+      {
+        "question": "What is the main language of instruction?",
+        "answer": "Teaching follows a bilingual international programme: key academic subjects (mathematics, natural sciences, IT) are taught in English, with parallel support for the national education standards."
+      },
+      {
+        "question": "How are the 100% grants for the official IELTS exam awarded?",
+        "answer": "Each term, senior students (grades 9–11) take part in the academic XP ranking. The top three overall receive full payment of the IELTS test fee at the official test centre in Dushanbe."
+      },
+      {
+        "question": "Are meals included in the daily schedule?",
+        "answer": "Yes. The full day (08:30 to 16:30) includes three balanced hot meals (breakfast, lunch and an afternoon snack) prepared in the school's own kitchen."
+      },
+      {
+        "question": "What documents are needed to transfer from another school?",
+        "answer": "A copy of the birth certificate (or passport), report cards for previous years, the form 026/u medical record and an application from the parents."
+      }
+    ]
+  },
+  "inquiry": {
+    "close": "Close window",
+    "label": "Admissions office",
+    "title": "Request information",
+    "lead": "Fill in the form to receive the programme presentation and book a tour.",
+    "parentLabel": "Parent's full name *",
+    "parentPlaceholder": "For example: Rustam Sharipov",
+    "phoneLabel": "Phone / WhatsApp *",
+    "phoneCountry": "Phone number country",
+    "phoneInvalid": "Check the number: choose the country and enter the full number.",
+    "gradeLabel": "Grade of entry",
+    "grades": {
+      "kindergarten": "Kindergarten",
+      "primary": "Primary school",
+      "middle": "Middle school",
+      "high": "High school"
+    },
+    "submit": "Send request",
+    "sending": "Sending...",
+    "consent": "By submitting the form, you consent to the processing of your contact details by the school's admissions office.",
+    "messengers": "Or message us directly:",
+    "successTitle": "Your request has been received!",
+    "successText": "Thank you for your interest in Global School. The admissions office will contact you on the WhatsApp number provided within one working day.",
+    "successClose": "Great, close",
+    "errors": {
+      "validation": "Please check the name and phone number.",
+      "rateLimit": "Too many requests. Please try again in a minute.",
+      "unknown": "We couldn't send your request. Please try again or call us."
+    }
+  }
+}

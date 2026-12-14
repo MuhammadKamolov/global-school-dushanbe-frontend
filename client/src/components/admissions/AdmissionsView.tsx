@@ -1,77 +1,22 @@
 import { useState } from 'react';
 import { HelpCircle, ChevronDown, CheckCircle2, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface AdmissionsViewProps {
     onOpenInquiryModal: () => void;
 }
 
-interface StepItem {
-    step: string;
-    title: string;
-    description: string;
-}
-
-interface FaqItem {
-    id: number;
-    question: string;
-    answer: string;
-}
-
-const steps: StepItem[] = [
-    {
-        step: '01',
-        title: 'Подача электронной заявки',
-        description:
-            'Заполните онлайн-форму на сайте или свяжитесь с приёмной комиссией школы по телефону/WhatsApp.',
-    },
-    {
-        step: '02',
-        title: 'Индивидуальная экскурсия',
-        description:
-            'Визит в кампус: знакомство с учебными классами, научными лабораториями, столовой и преподавательским составом.',
-    },
-    {
-        step: '03',
-        title: 'Комплексное тестирование',
-        description:
-            'Оценка уровня владения английским языком, математической логики и собеседование со школьным психологом.',
-    },
-    {
-        step: '04',
-        title: 'Заключение договора',
-        description:
-            'Подписание документов, оформление личного дела учащегося и выдача школьного доступа в личный кабинет.',
-    },
-];
-
-const faqs: FaqItem[] = [
-    {
-        id: 1,
-        question: 'Какой язык обучения является основным?',
-        answer: 'Обучение ведется по билингвальной международной программе: ключевые академические дисциплины (математика, естественные науки, IT) преподаются на английском языке с параллельной поддержкой государственных стандартов образования.',
-    },
-    {
-        id: 2,
-        question: 'Как распределяются 100% гранты на официальный экзамен IELTS?',
-        answer: 'Каждый учебный триместр учащиеся старших классов (9–11) участвуют в академическом рейтинге XP. Тройка лидеров общего зачёта получает полную оплату сдачи сертификационного теста IELTS в официальном тест-центре Душанбе.',
-    },
-    {
-        id: 3,
-        question: 'Включено ли питание в распорядок дня?',
-        answer: 'Да, в режим полного дня (с 08:30 до 16:30) входит сбалансированное трехразовое горячее питание (завтрак, обед и полдник), приготовленное на собственной кухне школы.',
-    },
-    {
-        id: 4,
-        question: 'Какие документы нужны для перевода из другой школы?',
-        answer: 'Копия свидетельства о рождении (или паспорта), табель успеваемости за предыдущие годы, медицинская карта формы 026/у и заявление от родителей.',
-    },
-];
-
 export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
-    const [openFaqId, setOpenFaqId] = useState<number | null>(1);
+    const { t } = useTranslation();
+    const steps = t('admissions.steps', { returnObjects: true });
+    const standards = t('admissions.standards', { returnObjects: true });
+    const faqs = t('admissions.faqs', { returnObjects: true });
 
-    const toggleFaq = (id: number) => {
-        setOpenFaqId(prev => (prev === id ? null : id));
+    // номер открытого вопроса; по индексу, чтобы он не закрывался при смене языка
+    const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+    const toggleFaq = (index: number) => {
+        setOpenFaqIndex(prev => (prev === index ? null : index));
     };
 
     return (
@@ -86,17 +31,15 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                     <div className="relative z-10 max-w-2xl">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-school-ice text-[10px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap mb-4">
                             <span className="w-1.5 h-1.5 rounded-full bg-school-terracotta shrink-0" />
-                            <span>Приёмная кампания 2026–2027</span>
+                            <span>{t('admissions.badge')}</span>
                         </div>
 
                         <h1 className="text-2xl sm:text-5xl font-black text-white tracking-tight leading-[1.12] mb-3.5">
-                            Поступление в Global School
+                            {t('admissions.title')}
                         </h1>
 
                         <p className="text-xs sm:text-base text-slate-300 leading-[1.45] mb-6">
-                            Мы формируем сообщество увлечённых исследователей, будущих лидеров и
-                            новаторов. Узнайте подробнее об этапах отбора и запишитесь на
-                            персональную консультацию.
+                            {t('admissions.lead')}
                         </p>
 
                         <button
@@ -104,7 +47,7 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                             onClick={onOpenInquiryModal}
                             className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap"
                         >
-                            <span>Подать заявку на поступление</span>
+                            <span>{t('admissions.cta')}</span>
                             <ArrowRight size={14} className="shrink-0" />
                         </button>
                     </div>
@@ -113,22 +56,22 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                 <div className="mb-16">
                     <div className="mb-8">
                         <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
-                            Процедура
+                            {t('admissions.processLabel')}
                         </span>
                         <h2 className="text-2xl sm:text-3xl font-black text-school-navy tracking-tight mt-1">
-                            4 простых шага к зачислению
+                            {t('admissions.processTitle')}
                         </h2>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {steps.map(item => (
+                        {steps.map((item, index) => (
                             <div
-                                key={item.step}
+                                key={item.title}
                                 className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between"
                             >
                                 <div>
                                     <span className="text-2xl font-black text-school-ice block mb-3">
-                                        {item.step}
+                                        {String(index + 1).padStart(2, '0')}
                                     </span>
                                     <h3 className="text-base font-bold text-school-navy mb-2">
                                         {item.title}
@@ -145,46 +88,28 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                 <div className="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-10 mb-16 shadow-xs">
                     <div className="max-w-2xl mb-8">
                         <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
-                            Стандарты
+                            {t('admissions.standardsLabel')}
                         </span>
                         <h2 className="text-2xl sm:text-3xl font-black text-school-navy tracking-tight leading-[1.15]">
-                            Что входит в программу полного дня
+                            {t('admissions.standardsTitle')}
                         </h2>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-600">
-                        <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                            <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                            <div>
-                                <strong className="block text-slate-800 text-sm mb-1">
-                                    Билингвальная среда
-                                </strong>
-                                Ежедневная языковая практика с аккредитованными преподавателями и
-                                носителями языка.
+                        {standards.map(item => (
+                            <div
+                                key={item.title}
+                                className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100"
+                            >
+                                <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
+                                <div>
+                                    <strong className="block text-slate-800 text-sm mb-1">
+                                        {item.title}
+                                    </strong>
+                                    {item.text}
+                                </div>
                             </div>
-                        </div>
-
-                        <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                            <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                            <div>
-                                <strong className="block text-slate-800 text-sm mb-1">
-                                    Трёхразовое питание
-                                </strong>
-                                Сбалансированный рацион, разработанный с учетом физиологических
-                                потребностей детей.
-                            </div>
-                        </div>
-
-                        <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                            <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-                            <div>
-                                <strong className="block text-slate-800 text-sm mb-1">
-                                    Спецкурсы & Клубы
-                                </strong>
-                                Робототехника, лабораторные практикумы, дебатный клуб и спортивные
-                                секции без доплат.
-                            </div>
-                        </div>
+                        ))}
                     </div>
                 </div>
 
@@ -195,24 +120,25 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                             <HelpCircle size={20} aria-hidden="true" />
                         </div>
                         <h2 className="text-2xl font-black text-school-navy tracking-tight">
-                            Часто задаваемые вопросы
+                            {t('admissions.faqTitle')}
                         </h2>
                         <p className="text-xs text-slate-500 mt-1">
-                            Ответы на ключевые вопросы родителей о поступлении и учёбе.
+                            {t('admissions.faqLead')}
                         </p>
                     </div>
 
                     <div className="space-y-3">
-                        {faqs.map(faq => {
-                            const isOpen = openFaqId === faq.id;
+                        {faqs.map((faq, index) => {
+                            const isOpen = openFaqIndex === index;
                             return (
                                 <div
-                                    key={faq.id}
+                                    key={faq.question}
                                     className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs transition-all"
                                 >
                                     <button
                                         type="button"
-                                        onClick={() => toggleFaq(faq.id)}
+                                        onClick={() => toggleFaq(index)}
+                                        aria-expanded={isOpen}
                                         className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-hidden"
                                     >
                                         <span className="text-xs sm:text-sm font-bold text-school-navy">
