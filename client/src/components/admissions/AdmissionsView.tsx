@@ -153,11 +153,13 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                                         />
                                     </button>
 
-                                    {isOpen && (
-                                        <div className="px-5 pb-5 pt-1 text-xs text-slate-500 leading-relaxed border-t border-slate-100">
-                                            {faq.answer}
-                                        </div>
-                                    )}
+                                    {/* Закрытый ответ спрятан, а не удалён: так его текст видит Google */}
+                                    <div
+                                        hidden={!isOpen}
+                                        className="px-5 pb-5 pt-1 text-xs text-slate-500 leading-relaxed border-t border-slate-100"
+                                    >
+                                        {faq.answer}
+                                    </div>
                                 </div>
                             );
                         })}

@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Menu, X, ChevronDown, ShieldCheck, GraduationCap, LogOut } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { FEATURES } from '../../config';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { FEATURES, WHATSAPP_URL } from '../../config';
 import { useAuth } from '../../context/AuthContext';
-import { LANGUAGES, currentLanguage, type Language } from '../../i18n';
+import { currentLanguage } from '../../i18n';
+import { LANGUAGES, localizedPath, type Language } from '../../i18n/language';
+import { TAB_PATHS, normalizePath } from '../../routes';
 import type { TabType } from '../../types';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 interface HeaderProps {
-    currentTab: TabType;
-    setCurrentTab: (tab: TabType) => void;
     onOpenModal: () => void;
 }
 
@@ -31,14 +33,19 @@ const LANGUAGE_LABELS: Record<Language, { flag: string; code: string }> = {
     en: { flag: '🇬🇧', code: 'EN' },
 };
 
-export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) => {
+export const Header = ({ onOpenModal }: HeaderProps) => {
     const auth = useAuth() as ReturnType<typeof useAuth> & {
         login?: (role: 'student' | 'admin') => void;
         openAuthModal?: () => void;
     };
     const { user, logout } = auth;
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     const lang = currentLanguage();
+    const navigate = useNavigate();
+    const path = normalizePath(useLocation().pathname);
+    // У образования несколько адресов: /education/kindergarten, /education/primary…
+    const isActiveTab = (id: NavId) =>
+        id === 'education' ? path.startsWith('/education') : path === TAB_PATHS[id];
 
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
@@ -68,8 +75,7 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
     }, [mobileMenuOpen]);
 
     const handleNavClick = (tab: TabType) => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        setCurrentTab(tab);
+        void navigate(TAB_PATHS[tab]);
         setMobileMenuOpen(false);
     };
 
@@ -141,6 +147,17 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                                 <path d="M22 2L15 22l-4-9-9-4 20-7z" />
                             </svg>
                         </a>
+                        {WHATSAPP_URL && (
+                            <a
+                                href={WHATSAPP_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="WhatsApp"
+                                className="hover:text-school-navy transition-colors"
+                            >
+                                <WhatsAppIcon />
+                            </a>
+                        )}
                         <a
                             href="https://www.facebook.com/globalschooltj"
                             target="_blank"
@@ -162,17 +179,17 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                     </div>
                 </div>
 
-                <button
-                    type="button"
-                    onClick={() => handleNavClick('home')}
-                    className="flex items-center justify-center cursor-pointer select-none bg-transparent border-none p-0 focus:outline-hidden"
+                <Link
+                    to={TAB_PATHS.home}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center select-none"
                 >
                     <img
                         src="/images/logos.png"
                         alt="Global School — International School of Dushanbe"
                         className="h-8 sm:h-12 w-auto max-w-[155px] sm:max-w-none object-contain"
                     />
-                </button>
+                </Link>
 
                 <div className="flex items-center justify-end gap-1.5 sm:gap-3">
                     <button
@@ -204,22 +221,20 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                                 className="absolute right-0 mt-1.5 w-24 bg-white border border-slate-200 rounded-xl shadow-lg py-1 z-50 text-xs font-semibold"
                             >
                                 {LANGUAGES.map(l => (
-                                    <button
+                                    // Обычная ссылка, а не <Link>: у каждого языка своя готовая страница
+                                    <a
                                         key={l}
-                                        type="button"
+                                        href={localizedPath(path, l)}
+                                        hrefLang={l}
                                         lang={l}
-                                        onClick={() => {
-                                            void i18n.changeLanguage(l);
-                                            setLangDropdownOpen(false);
-                                        }}
-                                        className={`w-full text-left px-3 py-1.5 hover:bg-slate-50 transition-colors cursor-pointer ${
+                                        className={`block px-3 py-1.5 hover:bg-slate-50 transition-colors cursor-pointer ${
                                             lang === l
                                                 ? 'text-school-navy font-bold bg-slate-50'
                                                 : 'text-slate-600'
                                         }`}
                                     >
                                         {LANGUAGE_LABELS[l].flag} {LANGUAGE_LABELS[l].code}
-                                    </button>
+                                    </a>
                                 ))}
                             </div>
                         )}
@@ -246,12 +261,12 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                                 );
                             }
 
-                            const isActive = currentTab === item.id;
+                            const isActive = isActiveTab(item.id);
                             return (
-                                <button
+                                <Link
                                     key={item.id}
-                                    type="button"
-                                    onClick={() => handleNavClick(item.id)}
+                                    to={TAB_PATHS[item.id]}
+                                    aria-current={isActive ? 'page' : undefined}
                                     className={`relative py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
                                         isActive
                                             ? 'text-school-navy font-bold'
@@ -262,7 +277,7 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                                     {isActive && (
                                         <span className="absolute bottom-1.5 left-0 right-0 h-0.5 bg-school-terracotta rounded-full" />
                                     )}
-                                </button>
+                                </Link>
                             );
                         })}
                     </nav>
@@ -400,18 +415,19 @@ export const Header = ({ currentTab, setCurrentTab, onOpenModal }: HeaderProps) 
                                 }
 
                                 return (
-                                    <button
+                                    <Link
                                         key={item.id}
-                                        type="button"
-                                        onClick={() => handleNavClick(item.id)}
+                                        to={TAB_PATHS[item.id]}
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        aria-current={isActiveTab(item.id) ? 'page' : undefined}
                                         className={`text-left px-4 py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                                            currentTab === item.id
+                                            isActiveTab(item.id)
                                                 ? 'bg-school-navy text-white'
                                                 : 'text-slate-700 hover:bg-slate-100'
                                         }`}
                                     >
                                         {t(`header.nav.${item.id}`)}
-                                    </button>
+                                    </Link>
                                 );
                             })}
                         </nav>

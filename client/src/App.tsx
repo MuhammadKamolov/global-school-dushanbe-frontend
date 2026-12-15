@@ -1,4 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { AuthProvider } from './context/AuthContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
@@ -7,14 +8,12 @@ import { EducationStages } from './components/home/EducationStages';
 import { BentoGrid } from './components/home/BentoGrid';
 import { AuthModal } from './components/modals/AuthModal';
 import { AboutView } from './components/about/AboutView';
-import { EducationView, type EducationStageKey } from './components/education/EducationView';
+import { EducationView } from './components/education/EducationView';
 import { AdmissionsView } from './components/admissions/AdmissionsView';
-import { NewspaperView } from './components/newspaper/NewspaperView';
-import { LeaderboardView } from './components/leaderboard/LeaderboardView';
-import { ElectionsView } from './components/elections/ElectionsView';
-import { StudentPortalView } from './components/portal/StudentPortalView';
-import type { TabType } from './types';
-import { AdminPortalView } from './components/admin/AdminPortalView';
+import { NotFoundView } from './components/NotFoundView';
+import { FEATURES } from './config';
+import { ALIASES, STAGE_KEYS, TAB_PATHS, stagePath, type LinkState } from './routes';
+import { updateHead } from './seo';
 
 // Форма заявки тянет за собой справочник телефонных номеров всех стран.
 // Грузим её отдельным файлом и только когда она понадобилась, чтобы сайт открывался быстро.
@@ -23,109 +22,132 @@ const InquiryModal = lazy(() =>
     loadInquiryModal().then(module => ({ default: module.InquiryModal }))
 );
 
+// Разделы, которые ещё не готовы (см. FEATURES в config.ts). Посетители их код не скачивают.
+const NewspaperView = lazy(() =>
+    import('./components/newspaper/NewspaperView').then(m => ({ default: m.NewspaperView }))
+);
+const LeaderboardView = lazy(() =>
+    import('./components/leaderboard/LeaderboardView').then(m => ({ default: m.LeaderboardView }))
+);
+const ElectionsView = lazy(() =>
+    import('./components/elections/ElectionsView').then(m => ({ default: m.ElectionsView }))
+);
+const StudentPortalView = lazy(() =>
+    import('./components/portal/StudentPortalView').then(m => ({ default: m.StudentPortalView }))
+);
+const AdminPortalView = lazy(() =>
+    import('./components/admin/AdminPortalView').then(m => ({ default: m.AdminPortalView }))
+);
+
+const PROGRAM_TABS_OFFSET = 35;
+
+/** После перехода по ссылке обновляет заголовок вкладки и прокрутку. */
+const usePageChange = () => {
+    const location = useLocation();
+    const navigationType = useNavigationType();
+
+    // Layout effect срабатывает до отрисовки: новая страница не мелькает на старом месте прокрутки
+    useLayoutEffect(() => {
+        updateHead(location.pathname);
+
+        // POP — это первое открытие или кнопки «назад/вперёд»: место на странице помнит сам браузер
+        if (navigationType === 'POP') return;
+
+        const { scroll } = (location.state ?? {}) as LinkState;
+        if (scroll === 'keep') return;
+
+        const tabs = scroll === 'programs' ? document.getElementById('program-tabs') : null;
+        const top = tabs
+            ? tabs.getBoundingClientRect().top + window.scrollY - PROGRAM_TABS_OFFSET
+            : 0;
+        // Без плавности: на новой странице она обрывается, пока подгружаются картинки
+        window.scrollTo({ top, behavior: 'instant' });
+    }, [location, navigationType]);
+};
+
 function MainLayout() {
-    const [currentTab, setCurrentTab] = useState<TabType>('home');
-    const [selectedEducationStage, setSelectedEducationStage] =
-        useState<EducationStageKey>('kindergarten');
+    const navigate = useNavigate();
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const openModal = useCallback(() => setIsModalOpen(true), []);
     const closeModal = useCallback(() => setIsModalOpen(false), []);
 
-    useEffect(() => {
-        if ('scrollRestoration' in window.history) {
-            window.history.scrollRestoration = 'manual';
-        }
-        window.scrollTo(0, 0);
+    usePageChange();
 
+    useEffect(() => {
         // Пока человек читает страницу, тихо подгружаем форму: к нажатию на кнопку она уже готова.
         const timer = window.setTimeout(() => void loadInquiryModal(), 2000);
         return () => window.clearTimeout(timer);
     }, []);
 
-    const handleNavigate = (tab: TabType) => {
-        setCurrentTab(tab);
-        requestAnimationFrame(() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    };
-
-    const handleSelectProgram = (stage: EducationStageKey) => {
-        setSelectedEducationStage(stage);
-        setCurrentTab('education');
-
-        setTimeout(() => {
-            const targetEl = document.getElementById('program-tabs');
-            if (targetEl) {
-                const headerOffset = 35;
-                const top = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
-                window.scrollTo({
-                    top: Math.max(0, top),
-                    behavior: 'smooth',
-                });
-            }
-        }, 50);
-    };
-
     const scrollToStages = () => {
-        const section = document.getElementById('stages-section');
-        if (section) {
-            section.scrollIntoView({ behavior: 'smooth' });
-        }
+        document.getElementById('stages-section')?.scrollIntoView({ behavior: 'smooth' });
     };
 
     return (
         <div className="min-h-screen overflow-x-hidden bg-slate-50 flex flex-col font-sans">
-            <Header
-                currentTab={currentTab}
-                setCurrentTab={handleNavigate}
-                onOpenModal={() => setIsModalOpen(true)}
-            />
+            <Header onOpenModal={openModal} />
 
             <main className="flex-1">
-                {currentTab === 'home' && (
-                    <>
-                        <Hero
-                            onOpenModal={() => setIsModalOpen(true)}
-                            onExploreStages={scrollToStages}
+                <Suspense fallback={null}>
+                    <Routes>
+                        <Route
+                            path={TAB_PATHS.home}
+                            element={
+                                <>
+                                    <Hero onOpenModal={openModal} onExploreStages={scrollToStages} />
+                                    <EducationStages />
+                                    <BentoGrid />
+                                </>
+                            }
                         />
-                        <EducationStages onSelectProgram={handleSelectProgram} />
-                        <BentoGrid />
-                    </>
-                )}
+                        <Route
+                            path={TAB_PATHS.about}
+                            element={<AboutView onOpenModal={openModal} />}
+                        />
+                        {ALIASES.map(({ from, to }) => (
+                            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+                        ))}
+                        {STAGE_KEYS.map(stage => (
+                            <Route
+                                key={stage}
+                                path={stagePath(stage)}
+                                element={
+                                    <EducationView onOpenModal={openModal} selectedStage={stage} />
+                                }
+                            />
+                        ))}
+                        <Route
+                            path={TAB_PATHS.admissions}
+                            element={<AdmissionsView onOpenInquiryModal={openModal} />}
+                        />
 
-                {currentTab === 'about' && (
-                    <AboutView
-                        onNavigate={handleNavigate}
-                        onOpenModal={() => setIsModalOpen(true)}
-                    />
-                )}
+                        {FEATURES.community && (
+                            <>
+                                <Route path={TAB_PATHS.newspaper} element={<NewspaperView />} />
+                                <Route path={TAB_PATHS.leaderboard} element={<LeaderboardView />} />
+                                <Route path={TAB_PATHS.elections} element={<ElectionsView />} />
+                            </>
+                        )}
+                        {FEATURES.cabinet && (
+                            <>
+                                <Route
+                                    path={TAB_PATHS['student-portal']}
+                                    element={
+                                        <StudentPortalView
+                                            onNavigate={tab => void navigate(TAB_PATHS[tab])}
+                                        />
+                                    }
+                                />
+                                <Route path={TAB_PATHS['admin-portal']} element={<AdminPortalView />} />
+                            </>
+                        )}
 
-                {currentTab === 'education' && (
-                    <EducationView
-                        onNavigate={handleNavigate}
-                        onOpenModal={() => setIsModalOpen(true)}
-                        selectedStage={selectedEducationStage}
-                        onSelectStage={setSelectedEducationStage}
-                    />
-                )}
-
-                {currentTab === 'admissions' && (
-                    <AdmissionsView onOpenInquiryModal={() => setIsModalOpen(true)} />
-                )}
-
-                {currentTab === 'newspaper' && <NewspaperView />}
-                {currentTab === 'leaderboard' && <LeaderboardView />}
-                {currentTab === 'elections' && <ElectionsView />}
-                {currentTab === 'student-portal' && (
-                    <StudentPortalView onNavigate={handleNavigate} />
-                )}
-                {currentTab === 'admin-portal' && <AdminPortalView />}
+                        <Route path="*" element={<NotFoundView />} />
+                    </Routes>
+                </Suspense>
             </main>
 
-            <Footer
-                onNavigate={handleNavigate}
-                onSelectProgram={handleSelectProgram}
-                onOpenModal={() => setIsModalOpen(true)}
-            />
+            <Footer onOpenModal={openModal} />
 
             {isModalOpen && (
                 <Suspense fallback={null}>

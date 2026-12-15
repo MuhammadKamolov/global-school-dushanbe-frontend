@@ -1,6 +1,41 @@
 {
   "meta": {
-    "title": "Global School Dushanbe — Private international school and kindergarten (grades 1–11)"
+    "pages": {
+      "home": {
+        "title": "Global School Dushanbe — private school and kindergarten",
+        "description": "Global School is a private school with the Global Kids kindergarten in Dushanbe, Tajikistan: grades 1–11, full day, advanced English, clubs and sports. Book a tour."
+      },
+      "about": {
+        "title": "About Global School — private school in Dushanbe",
+        "description": "Life at Global School: a bilingual environment, laboratories, a library, a sports hall and clubs within the full day. A licensed private school in Dushanbe."
+      },
+      "kindergarten": {
+        "title": "Kindergarten in Dushanbe, ages 2–6 — Global Kids",
+        "description": "Global Kids kindergarten in Dushanbe: learning through play, English, clubs and preparation for school. Full-day care for ages 2–6 on secure grounds."
+      },
+      "primary": {
+        "title": "Primary school in Dushanbe, grades 1–4 — Global School",
+        "description": "Private primary school in Dushanbe: maths, Russian, Tajik and English, homework with a tutor, clubs and sports. Full day, grades 1–4."
+      },
+      "middle": {
+        "title": "Middle school in Dushanbe, grades 5–8 — Global School",
+        "description": "Private middle school in Dushanbe: maths, physics and chemistry with lab work, advanced English, programming and robotics. Grades 5–8."
+      },
+      "high": {
+        "title": "High school in Dushanbe, grades 9–11 — Global School",
+        "description": "Senior grades at Global School in Dushanbe: specialised subjects, preparation for IELTS, SAT and admission to universities abroad. Grades 9–11."
+      },
+      "admissions": {
+        "title": "Admissions to a private school in Dushanbe — Global School",
+        "description": "How to join Global School in Dushanbe: application, tour, assessment and contract. Documents needed for a transfer and answers to parents' questions."
+      }
+    }
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "This page does not exist",
+    "text": "There may be a typo in the address, or the page has moved.",
+    "home": "Go to the home page"
   },
   "common": {
     "soon": "Soon",

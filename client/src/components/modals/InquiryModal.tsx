@@ -17,8 +17,9 @@ import {
     type GradeCode,
     type InquiryErrorCode,
 } from '../../api/inquiries';
-import { CONTACTS } from '../../config';
-import { currentLanguage, type Language } from '../../i18n';
+import { CONTACTS, WHATSAPP_URL } from '../../config';
+import { currentLanguage } from '../../i18n';
+import type { Language } from '../../i18n/language';
 
 interface InquiryModalProps {
     onClose: () => void;
@@ -117,9 +118,6 @@ export const InquiryModal = ({ onClose }: InquiryModalProps) => {
         }
     };
 
-    const whatsappUrl = CONTACTS.whatsappNumber
-        ? `https://wa.me/${CONTACTS.whatsappNumber}`
-        : null;
 
     return (
         <div
@@ -292,9 +290,9 @@ export const InquiryModal = ({ onClose }: InquiryModalProps) => {
                                 >
                                     Telegram
                                 </a>
-                                {whatsappUrl && (
+                                {WHATSAPP_URL && (
                                     <a
-                                        href={whatsappUrl}
+                                        href={WHATSAPP_URL}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="font-bold text-school-navy hover:text-school-terracotta underline underline-offset-2 transition-colors"

@@ -1,23 +1,16 @@
 import { MapPin, Phone, Mail, Clock, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { TabType } from '../../types';
-import type { EducationStageKey } from '../education/EducationView';
+import { Link } from 'react-router';
+import { WHATSAPP_URL } from '../../config';
+import { STAGE_KEYS, TAB_PATHS, stagePath, type LinkState } from '../../routes';
+import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 
 interface FooterProps {
-    onNavigate: (tab: TabType) => void;
-    onSelectProgram: (stage: EducationStageKey) => void;
     onOpenModal: () => void;
 }
 
-const PROGRAM_KEYS: EducationStageKey[] = ['kindergarten', 'primary', 'middle', 'high'];
-
-export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps) => {
+export const Footer = ({ onOpenModal }: FooterProps) => {
     const { t } = useTranslation();
-
-    const handleNav = (tab: TabType) => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        onNavigate(tab);
-    };
 
     return (
         <footer className="bg-school-navy text-white border-t border-white/10">
@@ -28,6 +21,7 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                             <img
                                 src="/images/logos.png"
                                 alt="Global School Dushanbe"
+                                loading="lazy"
                                 className="h-9 sm:h-10 w-auto object-contain"
                             />
                         </div>
@@ -81,6 +75,17 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                                     <path d="M22 2L15 22l-4-9-9-4 20-7z" />
                                 </svg>
                             </a>
+                            {WHATSAPP_URL && (
+                                <a
+                                    href={WHATSAPP_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="WhatsApp"
+                                    className="w-8 h-8 rounded-lg bg-white/10 hover:bg-school-terracotta flex items-center justify-center transition-colors"
+                                >
+                                    <WhatsAppIcon />
+                                </a>
+                            )}
                             <a
                                 href="https://www.facebook.com/globalschooltj"
                                 target="_blank"
@@ -108,31 +113,28 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                         </h4>
                         <ul className="space-y-2.5 text-xs text-slate-300">
                             <li>
-                                <button
-                                    type="button"
-                                    onClick={() => handleNav('home')}
-                                    className="hover:text-white transition-colors cursor-pointer"
+                                <Link
+                                    to={TAB_PATHS.home}
+                                    className="hover:text-white transition-colors"
                                 >
                                     {t('footer.navHome')}
-                                </button>
+                                </Link>
                             </li>
                             <li>
-                                <button
-                                    type="button"
-                                    onClick={() => handleNav('about')}
-                                    className="hover:text-white transition-colors cursor-pointer"
+                                <Link
+                                    to={TAB_PATHS.about}
+                                    className="hover:text-white transition-colors"
                                 >
                                     {t('footer.navAbout')}
-                                </button>
+                                </Link>
                             </li>
                             <li>
-                                <button
-                                    type="button"
-                                    onClick={() => handleNav('admissions')}
-                                    className="hover:text-white transition-colors cursor-pointer"
+                                <Link
+                                    to={TAB_PATHS.admissions}
+                                    className="hover:text-white transition-colors"
                                 >
                                     {t('footer.navAdmissions')}
-                                </button>
+                                </Link>
                             </li>
                             <li className="flex items-center gap-2 text-slate-400 cursor-not-allowed select-none">
                                 <span>{t('footer.navNewspaper')}</span>
@@ -160,15 +162,15 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                             {t('footer.programsTitle')}
                         </h4>
                         <ul className="space-y-2.5 text-xs text-slate-300">
-                            {PROGRAM_KEYS.map(key => (
+                            {STAGE_KEYS.map(key => (
                                 <li key={key}>
-                                    <button
-                                        type="button"
-                                        onClick={() => onSelectProgram(key)}
-                                        className="hover:text-white transition-colors cursor-pointer text-left"
+                                    <Link
+                                        to={stagePath(key)}
+                                        state={{ scroll: 'programs' } satisfies LinkState}
+                                        className="hover:text-white transition-colors"
                                     >
                                         {t(`programs.${key}.name`)} · {t(`programs.${key}.ages`)}
-                                    </button>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -229,7 +231,8 @@ export const Footer = ({ onNavigate, onSelectProgram, onOpenModal }: FooterProps
                 </div>
 
                 <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
-                    <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
+                    {/* Год в готовом HTML — год сборки; после 31 декабря он разойдётся с годом в браузере */}
+                    <p suppressHydrationWarning>{t('footer.rights', { year: new Date().getFullYear() })}</p>
                     <div className="flex items-center gap-4">
                         <span>{t('footer.license')}</span>
                         <span>{t('footer.privacy')}</span>

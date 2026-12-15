@@ -9,26 +9,19 @@ import {
     Palette,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { TabType } from '../../types';
+import { Link } from 'react-router';
+import { STAGE_KEYS, TAB_PATHS, stagePath, type LinkState } from '../../routes';
 
 export type EducationStageKey = 'kindergarten' | 'primary' | 'middle' | 'high';
 
 interface EducationViewProps {
-    onNavigate: (tab: TabType) => void;
     onOpenModal: () => void;
     selectedStage: EducationStageKey;
-    onSelectStage: (stage: EducationStageKey) => void;
 }
 
 // Тексты программ лежат в переводах (programs.*).
-const STAGE_KEYS: EducationStageKey[] = ['kindergarten', 'primary', 'middle', 'high'];
 
-export const EducationView = ({
-    onNavigate,
-    onOpenModal,
-    selectedStage,
-    onSelectStage,
-}: EducationViewProps) => {
+export const EducationView = ({ onOpenModal, selectedStage }: EducationViewProps) => {
     const { t } = useTranslation();
     const currentProgram = t(`programs.${selectedStage}`, { returnObjects: true });
 
@@ -69,18 +62,19 @@ export const EducationView = ({
                     {STAGE_KEYS.map(key => {
                         const isActive = selectedStage === key;
                         return (
-                            <button
+                            <Link
                                 key={key}
-                                type="button"
-                                onClick={() => onSelectStage(key)}
-                                className={`px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer ${
+                                to={stagePath(key)}
+                                state={{ scroll: 'keep' } satisfies LinkState}
+                                aria-current={isActive ? 'page' : undefined}
+                                className={`px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all ${
                                     isActive
                                         ? 'bg-school-navy text-white shadow-sm'
                                         : 'bg-white text-slate-600 hover:text-school-navy border border-slate-200 hover:border-slate-300'
                                 }`}
                             >
                                 {t(`programs.${key}.name`)} · {t(`programs.${key}.ages`)}
-                            </button>
+                            </Link>
                         );
                     })}
                 </div>
@@ -209,14 +203,13 @@ export const EducationView = ({
                         <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                             {t('education.grantsText')}
                         </p>
-                        <button
-                            type="button"
-                            onClick={() => onNavigate('admissions')}
-                            className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-school-terracotta hover:underline cursor-pointer"
+                        <Link
+                            to={TAB_PATHS.admissions}
+                            className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-school-terracotta hover:underline"
                         >
                             <span>{t('education.grantsLink')}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>

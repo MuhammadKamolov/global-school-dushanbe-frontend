@@ -3,52 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Мгновенная предзагрузка главного фото до запуска React -->
-    <link rel="preload" as="image" href="/images/hero-image-wide.webp" fetchpriority="high" />
     <link rel="icon" type="image/png" href="/images/logo-new.png" />
-
-    <!-- Основные SEO-теги для Google и Яндекс -->
-    <title>Global School Dushanbe — Частная международная школа и детский сад (1–11 классы)</title>
-    <meta
-      name="description"
-      content="Global School в Душанбе: детский сад Global Kids, начальная, средняя и профильная школа (1–11 классы). Сильная академическая база, углублённый английский, подготовка к IELTS и SAT."
-    />
-    <meta
-      name="keywords"
-      content="Global School Душанбе, частная школа Душанбе, международная школа Таджикистан, детский сад Душанбе, Global Kids, подготовка к IELTS Душанбе"
-    />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://globalschool.tj/" />
-
-    <!-- Open Graph для красивой карточки при отправке ссылки в Telegram, WhatsApp, Instagram -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:site_name" content="Global School Dushanbe" />
-    <meta property="og:title" content="Global School — образование, которому доверяют" />
-    <meta
-      property="og:description"
-      content="Единая образовательная экосистема в Душанбе от раннего детства до поступления в ведущие мировые вузы."
-    />
-    <meta property="og:url" content="https://globalschool.tj/" />
-    <meta property="og:image" content="https://globalschool.tj/images/hero-image-main.webp" />
-
-    <!-- Микроразметка Schema.org для карточки школы в поиске Google -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "School",
-        "name": "Global School Dushanbe",
-        "description": "Частная международная школа и детский сад в Душанбе (1–11 классы).",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Душанбе",
-          "addressCountry": "TJ"
-        },
-        "telephone": "+992917335000",
-        "url": "https://globalschool.tj"
-      }
-    </script>
+    <!-- При сборке вместо этого заголовка scripts/prerender.mjs вставит теги каждой страницы -->
+    <title>Global School Dushanbe</title>
   </head>
   <body>
     <div id="root"></div>

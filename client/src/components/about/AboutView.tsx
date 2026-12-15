@@ -1,6 +1,7 @@
 import { ShieldCheck, ArrowRight, CheckCircle2, Building } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { TabType } from '../../types';
+import { Link } from 'react-router';
+import { TAB_PATHS } from '../../routes';
 
 // Тексты лежат в переводах (about.*), здесь только то, что от языка не зависит.
 const FACILITY_MEDIA = [
@@ -29,11 +30,10 @@ const STATS = [
 ];
 
 interface AboutViewProps {
-    onNavigate: (tab: TabType) => void;
     onOpenModal: () => void;
 }
 
-export const AboutView = ({ onNavigate, onOpenModal }: AboutViewProps) => {
+export const AboutView = ({ onOpenModal }: AboutViewProps) => {
     const { t } = useTranslation();
     const stats = t('about.stats', { returnObjects: true });
     const facultyList = t('about.faculty', { returnObjects: true });
@@ -71,13 +71,12 @@ export const AboutView = ({ onNavigate, onOpenModal }: AboutViewProps) => {
                                 <span>{t('about.ctaOpenDay')}</span>
                                 <ArrowRight size={14} className="shrink-0" />
                             </button>
-                            <button
-                                type="button"
-                                onClick={() => onNavigate('education')}
-                                className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-white/20 cursor-pointer"
+                            <Link
+                                to={TAB_PATHS.education}
+                                className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-white/20"
                             >
                                 <span>{t('about.ctaCurriculum')}</span>
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -184,6 +183,7 @@ export const AboutView = ({ onNavigate, onOpenModal }: AboutViewProps) => {
                                     <img
                                         src={FACILITY_MEDIA[index]?.imageUrl}
                                         alt={facility.title}
+                                        loading="lazy"
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     />
                                     <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-school-navy shadow-xs">

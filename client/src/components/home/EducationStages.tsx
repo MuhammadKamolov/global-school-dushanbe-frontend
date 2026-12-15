@@ -1,10 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 import type { EducationStageKey } from '../education/EducationView';
-
-interface EducationStagesProps {
-  onSelectProgram: (stage: EducationStageKey) => void;
-}
+import { stagePath, type LinkState } from '../../routes';
 
 // Тексты ступеней лежат в переводах (programs.*), здесь только то, что от языка не зависит.
 const STAGES: { key: EducationStageKey; image: string }[] = [
@@ -14,7 +12,7 @@ const STAGES: { key: EducationStageKey; image: string }[] = [
   { key: 'high', image: '/images/high.webp' },
 ];
 
-export const EducationStages = ({ onSelectProgram }: EducationStagesProps) => {
+export const EducationStages = () => {
   const { t } = useTranslation();
 
   return (
@@ -40,15 +38,17 @@ export const EducationStages = ({ onSelectProgram }: EducationStagesProps) => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {STAGES.map((stage) => (
-            <div
+            <Link
               key={stage.key}
-              onClick={() => onSelectProgram(stage.key)}
-              className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer"
+              to={stagePath(stage.key)}
+              state={{ scroll: 'programs' } satisfies LinkState}
+              className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
             >
               <div className="relative h-48 overflow-hidden bg-slate-100">
                 <img
                   src={stage.image}
                   alt={t(`programs.${stage.key}.name`)}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-school-navy/90 text-white text-[11px] font-bold backdrop-blur-xs">
@@ -74,7 +74,7 @@ export const EducationStages = ({ onSelectProgram }: EducationStagesProps) => {
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
