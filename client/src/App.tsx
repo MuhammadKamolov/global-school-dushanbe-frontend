@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { AuthProvider } from './context/AuthContext';
 import { Header } from './components/layout/Header';
@@ -13,6 +13,7 @@ import { AdmissionsView } from './components/admissions/AdmissionsView';
 import { NotFoundView } from './components/NotFoundView';
 import { FEATURES } from './config';
 import { ALIASES, STAGE_KEYS, TAB_PATHS, stagePath, type LinkState } from './routes';
+import { smoothScrollTo, topOf } from './scroll';
 import { updateHead } from './seo';
 
 // Форма заявки тянет за собой справочник телефонных номеров всех стран.
@@ -45,6 +46,7 @@ const PROGRAM_TABS_OFFSET = 35;
 const usePageChange = () => {
     const location = useLocation();
     const navigationType = useNavigationType();
+    const previousPath = useRef(location.pathname);
 
     // Layout effect срабатывает до отрисовки: новая страница не мелькает на старом месте прокрутки
     useLayoutEffect(() => {
@@ -54,14 +56,19 @@ const usePageChange = () => {
         if (navigationType === 'POP') return;
 
         const { scroll } = (location.state ?? {}) as LinkState;
+        const isSamePage = previousPath.current === location.pathname;
+        previousPath.current = location.pathname;
         if (scroll === 'keep') return;
 
         const tabs = scroll === 'programs' ? document.getElementById('program-tabs') : null;
-        const top = tabs
-            ? tabs.getBoundingClientRect().top + window.scrollY - PROGRAM_TABS_OFFSET
-            : 0;
-        // Без плавности: на новой странице она обрывается, пока подгружаются картинки
-        window.scrollTo({ top, behavior: 'instant' });
+        const top = tabs ? topOf(tabs, PROGRAM_TABS_OFFSET) : 0;
+
+        // Из подвала до верха далеко. Страница всё равно уже другая, поэтому начинаем
+        // на экран ниже цели и плавно доезжаем: быстро и без мелькания всей страницы
+        const from = isSamePage
+            ? window.scrollY
+            : Math.min(window.scrollY, top + window.innerHeight);
+        smoothScrollTo(top, from);
     }, [location, navigationType]);
 };
 
@@ -80,7 +87,8 @@ function MainLayout() {
     }, []);
 
     const scrollToStages = () => {
-        document.getElementById('stages-section')?.scrollIntoView({ behavior: 'smooth' });
+        const section = document.getElementById('stages-section');
+        if (section) smoothScrollTo(topOf(section));
     };
 
     return (

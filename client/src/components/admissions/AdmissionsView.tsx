@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { HelpCircle, ChevronDown, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { BannerGlow } from '../layout/BannerGlow';
 
 interface AdmissionsViewProps {
     onOpenInquiryModal: () => void;
@@ -23,10 +24,7 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
         <div className="py-12 sm:py-16 bg-slate-50 min-h-screen">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-school-navy text-white rounded-3xl p-8 sm:p-12 mb-12 relative overflow-hidden shadow-xl">
-                    <div
-                        aria-hidden="true"
-                        className="absolute top-0 right-0 w-96 h-96 bg-school-ice/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"
-                    />
+                    <BannerGlow />
 
                     <div className="relative z-10 max-w-2xl">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-school-ice text-[10px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap mb-4">
@@ -45,7 +43,7 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                         <button
                             type="button"
                             onClick={onOpenInquiryModal}
-                            className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap"
+                            className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3.5 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[10px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider rounded-xl transition shadow-md cursor-pointer text-center sm:whitespace-nowrap"
                         >
                             <span>{t('admissions.cta')}</span>
                             <ArrowRight size={14} className="shrink-0" />
@@ -133,7 +131,7 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                             return (
                                 <div
                                     key={faq.question}
-                                    className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs transition-all"
+                                    className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs transition"
                                 >
                                     <button
                                         type="button"

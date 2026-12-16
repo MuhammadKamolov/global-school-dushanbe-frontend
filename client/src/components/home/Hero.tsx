@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { HERO_PHONE_MEDIA } from '../../config';
 
 interface HeroProps {
     onOpenModal: () => void;
@@ -15,13 +16,17 @@ export const Hero = ({ onOpenModal, onExploreStages }: HeroProps) => {
                 на здании, и дети внизу. 60% по горизонтали — чтобы на телефоне, где видна
                 только узкая часть снимка, в ней оказалась башня с логотипом.
             */}
-            <img
-                src="/images/hero-image-wide.webp"
-                alt={t('hero.imageAlt')}
-                fetchPriority="high"
-                decoding="sync"
-                className="absolute inset-0 w-full h-full object-cover object-[60%_0%] pointer-events-none"
-            />
+            <picture>
+                {/* Вырезка вокруг тех же 60%: на телефоне видно то же самое, а файл втрое легче */}
+                <source media={HERO_PHONE_MEDIA} srcSet="/images/hero-image-phone.webp" />
+                <img
+                    src="/images/hero-image-wide.webp"
+                    alt={t('hero.imageAlt')}
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="absolute inset-0 w-full h-full object-cover object-[60%_0%] pointer-events-none"
+                />
+            </picture>
 
             {/* Темнее всего в середине, под текстом; сверху логотип, снизу дети — там светлее */}
             <div

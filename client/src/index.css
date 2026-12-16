@@ -85,4 +85,27 @@
       --header-h: 126px;
     }
   }
+
+  /* Мягкое пятно света на тёмной карточке. Градиент вместо blur: видеокарте не нужно размывать */
+  .banner-glow {
+    background: radial-gradient(circle, rgb(200 220 240 / 9.9%) 0px, rgb(200 220 240 / 9.8%) 40px, rgb(200 220 240 / 9.3%) 80px, rgb(200 220 240 / 8.2%) 120px, rgb(200 220 240 / 6.2%) 160px, rgb(200 220 240 / 3.9%) 200px, rgb(200 220 240 / 1.8%) 240px, rgb(200 220 240 / 0.7%) 280px, rgb(200 220 240 / 0.0%) 320px);
+  }
+
+  /* Плавное появление нового содержимого при смене вкладки */
+  .content-in {
+    animation: content-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .content-in {
+      animation: none;
+    }
+  }
+}
+
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }

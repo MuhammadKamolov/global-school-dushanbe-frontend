@@ -18,6 +18,9 @@ export const WHATSAPP_URL = CONTACTS.whatsappNumber && `https://wa.me/${CONTACTS
 /** Адрес сайта для Google, sitemap.xml и карточек в соцсетях. Купят другой домен — менять здесь. */
 export const SITE_URL = 'https://globalschool.tj';
 
+/** На каких экранах главное фото берётся из лёгкой телефонной версии. */
+export const HERO_PHONE_MEDIA = '(max-width: 480px)';
+
 interface Features {
     /** Личный кабинет ученика и админ-панель. Сейчас это демо с выдуманными данными. */
     cabinet: boolean;

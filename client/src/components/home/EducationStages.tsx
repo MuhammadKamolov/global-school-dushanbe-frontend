@@ -42,16 +42,17 @@ export const EducationStages = () => {
               key={stage.key}
               to={stagePath(stage.key)}
               state={{ scroll: 'programs' } satisfies LinkState}
-              className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
+              className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl transition duration-300 flex flex-col"
             >
               <div className="relative h-48 overflow-hidden bg-slate-100">
                 <img
                   src={stage.image}
                   alt={t(`programs.${stage.key}.name`)}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-school-navy/90 text-white text-[11px] font-bold backdrop-blur-xs">
+                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-school-navy/90 text-white text-[11px] font-bold">
                   {t(`programs.${stage.key}.ages`)}
                 </span>
               </div>

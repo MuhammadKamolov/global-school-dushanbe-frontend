@@ -9,6 +9,7 @@ import { LANGUAGES, localizedPath, type Language } from '../../i18n/language';
 import { TAB_PATHS, normalizePath } from '../../routes';
 import type { TabType } from '../../types';
 import { WhatsAppIcon } from '../icons/WhatsAppIcon';
+import { Logo } from './Logo';
 
 interface HeaderProps {
     onOpenModal: () => void;
@@ -184,10 +185,9 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-center select-none"
                 >
-                    <img
-                        src="/images/logos.png"
+                    <Logo
                         alt="Global School — International School of Dushanbe"
-                        className="h-8 sm:h-12 w-auto max-w-[155px] sm:max-w-none object-contain"
+                        className="h-8 sm:h-12 max-w-[155px] sm:max-w-none"
                     />
                 </Link>
 
@@ -198,7 +198,7 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                             setMobileMenuOpen(false);
                             onOpenModal();
                         }}
-                        className="px-2.5 sm:px-4 py-1.5 sm:py-2 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase rounded-full shadow-xs transition-all cursor-pointer whitespace-nowrap"
+                        className="px-2.5 sm:px-4 py-1.5 sm:py-2 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[10px] sm:text-xs font-bold tracking-wider uppercase rounded-full shadow-xs transition cursor-pointer whitespace-nowrap"
                     >
                         {t('header.apply')}
                     </button>
@@ -290,7 +290,7 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                                 <button
                                     type="button"
                                     onClick={() => setRoleDropdownOpen(!roleDropdownOpen)}
-                                    className="flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-school-navy px-2.5 py-1 rounded-lg hover:bg-slate-50 border border-slate-200/80 transition-all cursor-pointer"
+                                    className="flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-school-navy px-2.5 py-1 rounded-lg hover:bg-slate-50 border border-slate-200/80 transition cursor-pointer"
                                 >
                                     {user ? (
                                         <>

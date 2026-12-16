@@ -2,6 +2,7 @@ import { ShieldCheck, ArrowRight, CheckCircle2, Building } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { TAB_PATHS } from '../../routes';
+import { BannerGlow } from '../layout/BannerGlow';
 
 // Тексты лежат в переводах (about.*), здесь только то, что от языка не зависит.
 const FACILITY_MEDIA = [
@@ -43,10 +44,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
         <div className="py-12 sm:py-16 bg-slate-50 min-h-screen">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-school-navy text-white rounded-3xl p-8 sm:p-12 mb-12 relative overflow-hidden shadow-xl">
-                    <div
-                        aria-hidden="true"
-                        className="absolute top-0 right-0 w-96 h-96 bg-school-ice/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"
-                    />
+                    <BannerGlow />
 
                     <div className="relative z-10 max-w-3xl">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-school-ice text-xs font-bold uppercase tracking-wider mb-4 border border-white/10">
@@ -66,14 +64,14 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                             <button
                                 type="button"
                                 onClick={onOpenModal}
-                                className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-3 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap"
+                                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-3 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[10px] sm:text-xs font-bold uppercase tracking-normal sm:tracking-wider rounded-xl transition shadow-md cursor-pointer text-center sm:whitespace-nowrap"
                             >
                                 <span>{t('about.ctaOpenDay')}</span>
                                 <ArrowRight size={14} className="shrink-0" />
                             </button>
                             <Link
                                 to={TAB_PATHS.education}
-                                className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all border border-white/20"
+                                className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider rounded-xl transition border border-white/20"
                             >
                                 <span>{t('about.ctaCurriculum')}</span>
                             </Link>
@@ -121,7 +119,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                         {facultyList.map(teacher => (
                             <div
                                 key={teacher.name}
-                                className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-all"
+                                className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition"
                             >
                                 <div>
                                     <div className="w-14 h-14 rounded-2xl bg-school-navy text-white text-base font-black flex items-center justify-center mb-4 shadow-xs">
@@ -184,6 +182,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                                         src={FACILITY_MEDIA[index]?.imageUrl}
                                         alt={facility.title}
                                         loading="lazy"
+                                        decoding="async"
                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     />
                                     <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-school-navy shadow-xs">

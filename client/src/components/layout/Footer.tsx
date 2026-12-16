@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { WHATSAPP_URL } from '../../config';
 import { STAGE_KEYS, TAB_PATHS, stagePath, type LinkState } from '../../routes';
 import { WhatsAppIcon } from '../icons/WhatsAppIcon';
+import { Logo } from './Logo';
 
 interface FooterProps {
     onOpenModal: () => void;
@@ -18,11 +19,10 @@ export const Footer = ({ onOpenModal }: FooterProps) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
                     <div className="lg:col-span-4 space-y-4">
                         <div className="inline-flex items-center bg-white px-3.5 py-2 rounded-xl select-none shadow-xs">
-                            <img
-                                src="/images/logos.png"
+                            <Logo
                                 alt="Global School Dushanbe"
                                 loading="lazy"
-                                className="h-9 sm:h-10 w-auto object-contain"
+                                className="h-9 sm:h-10"
                             />
                         </div>
 

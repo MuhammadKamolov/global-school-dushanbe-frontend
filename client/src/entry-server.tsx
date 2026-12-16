@@ -5,7 +5,7 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import App from './App';
-import { CONTACTS, SITE_URL } from './config';
+import { CONTACTS, HERO_PHONE_MEDIA, SITE_URL } from './config';
 import i18n from './i18n';
 import {
     DEFAULT_LANGUAGE,
@@ -95,7 +95,8 @@ const renderHead = (id: PageId, path: string, language: Language, noindex: boole
         '<meta name="twitter:card" content="summary_large_image" />',
         // Главное фото браузер начинает качать сразу, не дожидаясь React
         id === 'home'
-            ? '<link rel="preload" as="image" href="/images/hero-image-wide.webp" fetchpriority="high" />'
+            ? `<link rel="preload" as="image" href="/images/hero-image-phone.webp" media="${HERO_PHONE_MEDIA}" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/hero-image-wide.webp" media="not all and ${HERO_PHONE_MEDIA}" fetchpriority="high" />`
             : '',
         `<script type="application/ld+json">${schoolJsonLd(language)}</script>`,
     ]

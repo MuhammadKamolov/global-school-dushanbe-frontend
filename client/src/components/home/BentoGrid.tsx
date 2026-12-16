@@ -202,7 +202,7 @@ export const BentoGrid = () => {
           </div>
 
           <div className="absolute inset-0 z-10 flex items-center justify-center p-4">
-            <div className="max-w-md w-full bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+            <div className="max-w-md w-full bg-white/95 border border-slate-200/90 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
               <div className="w-12 h-12 rounded-2xl bg-school-navy text-white flex items-center justify-center mx-auto mb-4 shadow-md">
                 <Lock className="w-5 h-5 text-school-ice" />
               </div>

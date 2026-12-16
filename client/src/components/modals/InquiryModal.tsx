@@ -1,13 +1,9 @@
-import { useState, useEffect, type SyntheticEvent } from 'react';
+import { useState, useEffect, type ComponentProps, type SyntheticEvent } from 'react';
 import { X, CheckCircle2, ChevronDown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { AM, AZ, BY, KG, KZ, MD, RU, TJ, TM, UZ } from 'country-flag-icons/react/3x2';
-import PhoneInput, {
-    isValidPhoneNumber,
-    type Country,
-    type Flags,
-    type Value as PhoneValue,
-} from 'react-phone-number-input';
+import type { Country, Flags, Value as PhoneValue } from 'react-phone-number-input';
+import PhoneInput, { isValidPhoneNumber } from 'react-phone-number-input/core';
 import enCountries from 'react-phone-number-input/locale/en';
 import ruCountries from 'react-phone-number-input/locale/ru';
 import 'react-phone-number-input/style.css';
@@ -20,6 +16,7 @@ import {
 import { CONTACTS, WHATSAPP_URL } from '../../config';
 import { currentLanguage } from '../../i18n';
 import type { Language } from '../../i18n/language';
+import phoneMetadata from './phoneMetadata.json';
 
 interface InquiryModalProps {
     onClose: () => void;
@@ -31,6 +28,7 @@ const GRADES: GradeCode[] = ['kindergarten', 'primary', 'middle', 'high'];
 
 // Принимаем номера только стран СНГ. Порядок здесь — это порядок в списке формы.
 // Тот же набор стран должен проверять и сервер.
+// После изменения списка поправьте его и в scripts/phone-metadata.mjs и запустите pnpm phone-metadata.
 const COUNTRIES: Country[] = ['TJ', 'RU', 'KZ', 'UZ', 'KG', 'TM', 'AZ', 'AM', 'BY', 'MD'];
 
 // Флажки подключены по одному: так в сборку попадают десять картинок, а не двести пятьдесят.
@@ -38,6 +36,8 @@ const FLAGS: Flags = { TJ, RU, KZ, UZ, KG, TM, AZ, AM, BY, MD };
 
 // Названия стран в списке. Основа — из библиотеки; несколько названий заменены на привычные,
 // а таджикских в библиотеке нет совсем, поэтому они написаны здесь.
+const METADATA = phoneMetadata as unknown as ComponentProps<typeof PhoneInput>['metadata'];
+
 const COUNTRY_LABELS: Record<Language, typeof ruCountries> = {
     ru: { ...ruCountries, KG: 'Кыргызстан', TM: 'Туркменистан', MD: 'Молдова' },
     en: enCountries,
@@ -100,7 +100,7 @@ export const InquiryModal = ({ onClose }: InquiryModalProps) => {
             setErrorCode('validation');
             return;
         }
-        if (!phone || !isValidPhoneNumber(phone)) {
+        if (!phone || !isValidPhoneNumber(phone, METADATA)) {
             setIsPhoneInvalid(true);
             return;
         }
@@ -209,6 +209,7 @@ export const InquiryModal = ({ onClose }: InquiryModalProps) => {
                                     required
                                     international
                                     countryCallingCodeEditable={false}
+                                    metadata={METADATA}
                                     defaultCountry="TJ"
                                     countries={COUNTRIES}
                                     countryOptionsOrder={COUNTRIES}
