@@ -10,6 +10,7 @@ import { TAB_PATHS, normalizePath } from '../../routes';
 import type { TabType } from '../../types';
 import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 import { Logo } from './Logo';
+import { LogoDna } from './LogoDna';
 
 interface HeaderProps {
     onOpenModal: () => void;
@@ -108,7 +109,7 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                         {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
 
-                    <div className="hidden xl:flex items-center gap-3.5 text-slate-500">
+                    <div className="hidden xl:flex items-center gap-4 text-slate-500">
                         <a
                             href="https://www.instagram.com/global_school.tj/"
                             target="_blank"
@@ -118,7 +119,7 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                         >
                             <svg
                                 aria-hidden="true"
-                                className="w-4 h-4"
+                                className="w-5 h-5"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
@@ -138,7 +139,7 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                         >
                             <svg
                                 aria-hidden="true"
-                                className="w-4 h-4"
+                                className="w-5 h-5"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
@@ -156,7 +157,7 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                                 aria-label="WhatsApp"
                                 className="hover:text-school-navy transition-colors"
                             >
-                                <WhatsAppIcon />
+                                <WhatsAppIcon className="w-5 h-5" />
                             </a>
                         )}
                         <a
@@ -168,7 +169,7 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                         >
                             <svg
                                 aria-hidden="true"
-                                className="w-4 h-4"
+                                className="w-5 h-5"
                                 viewBox="0 0 24 24"
                                 fill="none"
                                 stroke="currentColor"
@@ -183,12 +184,13 @@ export const Header = ({ onOpenModal }: HeaderProps) => {
                 <Link
                     to={TAB_PATHS.home}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center select-none"
+                    className="relative flex items-center justify-center select-none"
                 >
                     <Logo
                         alt="Global School — International School of Dushanbe"
-                        className="h-8 sm:h-12 max-w-[155px] sm:max-w-none"
+                        className="logo-live h-8 sm:h-12 max-w-[155px] sm:max-w-none"
                     />
+                    <LogoDna />
                 </Link>
 
                 <div className="flex items-center justify-end gap-1.5 sm:gap-3">

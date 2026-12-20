@@ -6,6 +6,8 @@ import { Footer } from './components/layout/Footer';
 import { Hero } from './components/home/Hero';
 import { EducationStages } from './components/home/EducationStages';
 import { BentoGrid } from './components/home/BentoGrid';
+import { Teachers } from './components/home/Teachers';
+import { startReveal } from './reveal';
 import { AuthModal } from './components/modals/AuthModal';
 import { AboutView } from './components/about/AboutView';
 import { EducationView } from './components/education/EducationView';
@@ -80,6 +82,10 @@ function MainLayout() {
 
     usePageChange();
 
+    // Блоки всех страниц и подвала плавно всплывают снизу, когда до них долистали
+    const pageRef = useRef<HTMLDivElement>(null);
+    useEffect(() => (pageRef.current ? startReveal(pageRef.current) : undefined), []);
+
     useEffect(() => {
         // Пока человек читает страницу, тихо подгружаем форму: к нажатию на кнопку она уже готова.
         const timer = window.setTimeout(() => void loadInquiryModal(), 2000);
@@ -92,7 +98,10 @@ function MainLayout() {
     };
 
     return (
-        <div className="min-h-screen overflow-x-hidden bg-slate-50 flex flex-col font-sans">
+        <div
+            ref={pageRef}
+            className="min-h-screen overflow-x-hidden bg-slate-50 flex flex-col font-sans"
+        >
             <Header onOpenModal={openModal} />
 
             <main className="flex-1">
@@ -104,6 +113,7 @@ function MainLayout() {
                                 <>
                                     <Hero onOpenModal={openModal} onExploreStages={scrollToStages} />
                                     <EducationStages />
+                                    <Teachers />
                                     <BentoGrid />
                                 </>
                             }

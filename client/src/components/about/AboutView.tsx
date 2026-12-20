@@ -46,7 +46,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                 <div className="bg-school-navy text-white rounded-3xl p-8 sm:p-12 mb-12 relative overflow-hidden shadow-xl">
                     <BannerGlow />
 
-                    <div className="relative z-10 max-w-3xl">
+                    <div className="rise-group relative z-10 max-w-3xl">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-school-ice text-xs font-bold uppercase tracking-wider mb-4 border border-white/10">
                             <ShieldCheck size={14} aria-hidden="true" />
                             <span>{t('about.license')}</span>
@@ -79,7 +79,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16">
+                <div data-reveal-group className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16">
                     {stats.map((stat, index) => (
                         <div
                             key={stat.label}
@@ -101,7 +101,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                 </div>
 
                 <div className="mb-16">
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
+                    <div data-reveal-group className="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                         <div>
                             <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
                                 {t('about.facultyLabel')}
@@ -115,7 +115,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div data-reveal-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {facultyList.map(teacher => (
                             <div
                                 key={teacher.name}
@@ -162,7 +162,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                 </div>
 
                 <div className="mb-16">
-                    <div className="mb-8">
+                    <div data-reveal-group className="mb-8">
                         <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
                             {t('about.campusLabel')}
                         </span>
@@ -171,7 +171,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                         </h2>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div data-reveal-group className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {facilities.map((facility, index) => (
                             <div
                                 key={facility.title}
@@ -202,7 +202,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                     </div>
                 </div>
 
-                <div className="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
+                <div data-reveal className="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-10 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="flex items-start gap-4">
                         <div className="p-3 bg-blue-50 text-school-navy rounded-2xl shrink-0">
                             <Building size={24} aria-hidden="true" />

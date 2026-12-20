@@ -15,6 +15,18 @@ export const CONTACTS: Contacts = {
 /** Ссылка, которая открывает чат со школой в WhatsApp. */
 export const WHATSAPP_URL = CONTACTS.whatsappNumber && `https://wa.me/${CONTACTS.whatsappNumber}`;
 
+interface Developer {
+    name: string;
+    /** Ссылка на профиль автора сайта (LinkedIn, GitHub или портфолио). Пусто — имя показывается без ссылки. */
+    url: string;
+}
+
+/** Кто сделал сайт: подпись в самом низу подвала. */
+export const DEVELOPER: Developer = {
+    name: 'Muhammad Kamolov',
+    url: 'https://www.linkedin.com/in/muhammad-kamolov/',
+};
+
 /** Адрес сайта для Google, sitemap.xml и карточек в соцсетях. Купят другой домен — менять здесь. */
 export const SITE_URL = 'https://globalschool.tj';
 

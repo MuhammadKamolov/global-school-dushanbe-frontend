@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { HelpCircle, ChevronDown, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BannerGlow } from '../layout/BannerGlow';
@@ -8,7 +8,7 @@ interface AdmissionsViewProps {
 }
 
 export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const steps = t('admissions.steps', { returnObjects: true });
     const standards = t('admissions.standards', { returnObjects: true });
     const faqs = t('admissions.faqs', { returnObjects: true });
@@ -20,13 +20,54 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
         setOpenFaqIndex(prev => (prev === index ? null : index));
     };
 
+    // Ответы разной длины: с двумя строками блок ниже, с тремя — выше, и вся страница
+    // под ним прыгала. Заранее оставляем место под самый длинный ответ: высота блока
+    // вопросов больше не меняется, какой бы вопрос ни был открыт.
+    const faqListRef = useRef<HTMLDivElement>(null);
+    const [faqMinHeight, setFaqMinHeight] = useState<number>();
+    useLayoutEffect(() => {
+        const list = faqListRef.current;
+        if (!list) return;
+
+        const measure = () => {
+            const items = Array.from(list.children) as HTMLElement[];
+            let closed = 0;
+            let tallestAnswer = 0;
+            for (const item of items) {
+                const button = item.querySelector('button');
+                const answer = item.querySelector('[data-faq-answer]');
+                // Высоты берём с долями пикселя и округляем вверх только сумму:
+                // так блоку всегда хватает места и он не дёргается на один пиксель.
+                // 2 — рамка карточки сверху и снизу
+                closed += (button?.getBoundingClientRect().height ?? 0) + 2;
+                tallestAnswer = Math.max(tallestAnswer, answer?.getBoundingClientRect().height ?? 0);
+            }
+            const gap = parseFloat(getComputedStyle(list).rowGap) || 0;
+            setFaqMinHeight(
+                Math.ceil(closed + gap * Math.max(0, items.length - 1) + tallestAnswer),
+            );
+        };
+
+        measure();
+        // Ширина изменилась (поворот телефона, окно) — строки переносятся иначе, меряем заново
+        let width = list.clientWidth;
+        const observer = new ResizeObserver(() => {
+            if (list.clientWidth === width) return;
+            width = list.clientWidth;
+            measure();
+        });
+        observer.observe(list);
+        return () => observer.disconnect();
+        // Тексты меняются только вместе с языком
+    }, [i18n.language]);
+
     return (
         <div className="py-12 sm:py-16 bg-slate-50 min-h-screen">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-school-navy text-white rounded-3xl p-8 sm:p-12 mb-12 relative overflow-hidden shadow-xl">
                     <BannerGlow />
 
-                    <div className="relative z-10 max-w-2xl">
+                    <div className="rise-group relative z-10 max-w-2xl">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-school-ice text-[10px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap mb-4">
                             <span className="w-1.5 h-1.5 rounded-full bg-school-terracotta shrink-0" />
                             <span>{t('admissions.badge')}</span>
@@ -52,7 +93,7 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                 </div>
 
                 <div className="mb-16">
-                    <div className="mb-8">
+                    <div data-reveal-group className="mb-8">
                         <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
                             {t('admissions.processLabel')}
                         </span>
@@ -61,7 +102,7 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                         </h2>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div data-reveal-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {steps.map((item, index) => (
                             <div
                                 key={item.title}
@@ -83,7 +124,7 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                     </div>
                 </div>
 
-                <div className="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-10 mb-16 shadow-xs">
+                <div data-reveal className="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-10 mb-16 shadow-xs">
                     <div className="max-w-2xl mb-8">
                         <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
                             {t('admissions.standardsLabel')}
@@ -113,11 +154,11 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
 
                 {/* Секция: Вопросы и ответы (FAQ Accordion) */}
                 <div className="max-w-3xl mx-auto">
-                    <div className="text-center mb-8">
+                    <div data-reveal-group className="text-center mb-8">
                         <div className="w-10 h-10 bg-amber-50 text-school-terracotta rounded-xl flex items-center justify-center mx-auto mb-2">
                             <HelpCircle size={20} aria-hidden="true" />
                         </div>
-                        <h2 className="text-2xl font-black text-school-navy tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl font-black text-school-navy tracking-tight">
                             {t('admissions.faqTitle')}
                         </h2>
                         <p className="text-xs text-slate-500 mt-1">
@@ -125,38 +166,66 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                         </p>
                     </div>
 
-                    <div className="space-y-3">
+                    <div
+                        ref={faqListRef}
+                        data-reveal-group
+                        // overflow-anchor: браузер не подкручивает страницу, пока ответы раскрываются
+                        className="flex flex-col gap-3 [overflow-anchor:none]"
+                        style={{ minHeight: faqMinHeight }}
+                    >
                         {faqs.map((faq, index) => {
                             const isOpen = openFaqIndex === index;
                             return (
                                 <div
                                     key={faq.question}
-                                    className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs transition"
+                                    className={`bg-white border rounded-2xl overflow-hidden shadow-xs transition-colors duration-300 ${
+                                        isOpen ? 'border-school-navy/25' : 'border-slate-200/90'
+                                    }`}
                                 >
                                     <button
                                         type="button"
                                         onClick={() => toggleFaq(index)}
                                         aria-expanded={isOpen}
-                                        className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-hidden"
+                                        className="group w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-hidden"
                                     >
                                         <span className="text-xs sm:text-sm font-bold text-school-navy">
                                             {faq.question}
                                         </span>
-                                        <ChevronDown
-                                            size={16}
-                                            className={`text-slate-400 shrink-0 transition-transform duration-300 ${
-                                                isOpen ? 'rotate-180 text-school-terracotta' : ''
+                                        <span
+                                            className={`size-7 rounded-full flex items-center justify-center shrink-0 transition-colors duration-300 ${
+                                                isOpen
+                                                    ? 'bg-school-navy text-white'
+                                                    : 'bg-slate-100 text-slate-400 group-hover:text-school-navy'
                                             }`}
-                                            aria-hidden="true"
-                                        />
+                                        >
+                                            <ChevronDown
+                                                size={16}
+                                                className={`transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                                                aria-hidden="true"
+                                            />
+                                        </span>
                                     </button>
 
-                                    {/* Закрытый ответ спрятан, а не удалён: так его текст видит Google */}
+                                    {/*
+                                        Ответ плавно раскрывается по высоте: строка сетки растёт от 0 до своей
+                                        высоты (0fr → 1fr). Закрытый ответ остаётся на странице — его видит Google.
+                                    */}
                                     <div
-                                        hidden={!isOpen}
-                                        className="px-5 pb-5 pt-1 text-xs text-slate-500 leading-relaxed border-t border-slate-100"
+                                        aria-hidden={!isOpen}
+                                        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+                                            isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                                        }`}
                                     >
-                                        {faq.answer}
+                                        <div className="min-h-0 overflow-hidden">
+                                            <p
+                                                data-faq-answer
+                                                className={`px-5 pb-5 pt-3 text-xs text-slate-500 leading-relaxed border-t border-slate-100 transition duration-300 motion-reduce:transition-none ${
+                                                    isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'
+                                                }`}
+                                            >
+                                                {faq.answer}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                             );

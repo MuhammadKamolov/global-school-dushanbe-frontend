@@ -6,7 +6,7 @@ export const NotFoundView = () => {
     const { t } = useTranslation();
 
     return (
-        <div className="max-w-2xl mx-auto px-4 py-24 sm:py-32 text-center">
+        <div className="rise-group max-w-2xl mx-auto px-4 py-24 sm:py-32 text-center">
             <p className="text-5xl sm:text-6xl font-black text-school-terracotta">404</p>
             <h1 className="mt-4 text-2xl sm:text-4xl font-black text-school-navy tracking-tight">
                 {t('notFound.title')}

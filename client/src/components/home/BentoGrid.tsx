@@ -10,7 +10,7 @@ export const BentoGrid = () => {
     <section className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="mb-8 text-center sm:text-left">
+        <div data-reveal-group className="mb-8 text-center sm:text-left">
           <div className="inline-flex items-center gap-2">
             <span className="text-xs font-bold tracking-widest text-school-terracotta uppercase">
               {t('bento.label')}
@@ -27,7 +27,7 @@ export const BentoGrid = () => {
           </p>
         </div>
 
-        <div className="relative">
+        <div data-reveal className="relative">
           <div
             aria-hidden="true"
             className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch blur-[2.5px] opacity-60 select-none pointer-events-none"

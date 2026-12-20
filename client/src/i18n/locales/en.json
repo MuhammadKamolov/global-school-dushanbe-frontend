@@ -15,7 +15,7 @@
       },
       "primary": {
         "title": "Primary school in Dushanbe, grades 1–4 — Global School",
-        "description": "Private primary school in Dushanbe: maths, Russian, Tajik and English, homework with a tutor, clubs and sports. Full day, grades 1–4."
+        "description": "Private primary school in Dushanbe: maths, Russian, Tajik and English, homework with the class teacher, clubs and sports. Full day, grades 1–4."
       },
       "middle": {
         "title": "Middle school in Dushanbe, grades 5–8 — Global School",
@@ -24,6 +24,10 @@
       "high": {
         "title": "High school in Dushanbe, grades 9–11 — Global School",
         "description": "Senior grades at Global School in Dushanbe: specialised subjects, preparation for IELTS, SAT and admission to universities abroad. Grades 9–11."
+      },
+      "cambridge": {
+        "title": "Cambridge classes in Dushanbe: learning in English — Global School",
+        "description": "Cambridge classes at Global School in Dushanbe: maths and science in English, Cambridge English, IELTS and SAT preparation. Grades 1–11."
       },
       "admissions": {
         "title": "Admissions to a private school in Dushanbe — Global School",
@@ -47,18 +51,19 @@
       "name": "Global Kids Kindergarten",
       "ages": "ages 2–6",
       "tagline": "A time of first discoveries",
-      "description": "We lay the foundation for future knowledge and independence. Children learn through play — Learn & Play — get to know English and try new things in clubs and activities. Caring teachers help them get ready for school in a familiar, safe environment.",
+      "description": "We lay the foundation for future knowledge and independence. Children learn through play, get to know English and try new things in clubs and activities. Caring teachers help them get ready for school in a familiar, safe environment.",
       "subjects": [
-        "English Communication Lab (Learn & Play)",
+        "English Lab",
         "Speech development and reading readiness",
         "Fun logic and maths",
-        "Art workshop, music and rhythm",
+        "Art workshop, music and choreography",
         "Sensory and emotional development",
-        "Sports games and physical education"
+        "Sports games and physical education",
+        "Chess, robotics, taekwondo and gymnastics"
       ],
       "schedule": [
         { "time": "08:00 – 09:00", "activity": "Arrival, morning exercises and breakfast" },
-        { "time": "09:00 – 11:30", "activity": "Learn & Play sessions and English" },
+        { "time": "09:00 – 11:30", "activity": "Play-based sessions and English" },
         { "time": "11:30 – 13:00", "activity": "Outdoor time on the secure grounds and lunch" },
         { "time": "13:00 – 15:00", "activity": "Nap and quiet play" },
         { "time": "15:00 – 17:00", "activity": "Afternoon snack, creative clubs and reading" }
@@ -77,17 +82,15 @@
       "subjects": [
         "Mathematics and olympiad logic",
         "Russian, Tajik and English",
-        "Cambridge Primary English & Science",
+        "Cambridge Primary English",
         "The world around us and project research",
-        "Computer science and basics of algorithms",
-        "Chess, sports and art studio"
+        "Chess, taekwondo, gymnastics and robotics"
       ],
       "schedule": [
-        { "time": "08:00 – 08:30", "activity": "Morning assembly, breakfast and getting ready for the day" },
+        { "time": "08:00 – 08:30", "activity": "Morning assembly and getting ready for the day" },
         { "time": "08:30 – 12:30", "activity": "Core academic lessons and English" },
         { "time": "12:30 – 13:30", "activity": "Hot lunch and an active outdoor break" },
-        { "time": "13:30 – 15:30", "activity": "Homework time with a tutor" },
-        { "time": "15:30 – 17:00", "activity": "Afternoon snack, clubs and sports" }
+        { "time": "13:30 – 16:00", "activity": "Afternoon snack, clubs and sports. Homework with the class teacher" }
       ],
       "outcomes": [
         "A solid foundation in maths, reading and writing",
@@ -144,6 +147,48 @@
         "A well-considered choice of profession and dream university",
         "Admission to leading universities in Tajikistan, the CIS, Europe, the USA and Asia"
       ]
+    },
+    "cambridge": {
+      "name": "Cambridge Classes",
+      "ages": "grades 1–11",
+      "tagline": "Education in English",
+      "summary": "Most school subjects are taught in English: children solve problems, discuss ideas and present projects. In the senior grades — intensive IELTS and SAT preparation.",
+      "description": "In Cambridge classes most school subjects are taught in English. Children solve problems, explore the world around them, discuss ideas and present projects, using English in their everyday schoolwork. In the senior grades there is intensive IELTS and SAT preparation for admission to international universities.",
+      "subjects": [
+        "Mathematics in English",
+        "Science in English",
+        "Advanced English and academic writing",
+        "Learning projects and presentations in English",
+        "Preparation for Cambridge English",
+        "Intensive IELTS and SAT preparation"
+      ],
+      "schedule": [
+        {
+          "time": "Subjects in English",
+          "activity": "We use English to explain new topics, work on tasks and discuss solutions."
+        },
+        {
+          "time": "Language through learning tasks",
+          "activity": "Children master subject vocabulary and learn to ask questions, explain their reasoning and draw conclusions."
+        },
+        {
+          "time": "Projects and presentations",
+          "activity": "We work in pairs and groups, prepare projects and presentations, and learn to express and argue our ideas."
+        },
+        {
+          "time": "Progress checks",
+          "activity": "We run English diagnostics, regular checks and mock exams, and give feedback on strengths and difficulties."
+        },
+        {
+          "time": "The path to international exams",
+          "activity": "As the language grows, we prepare for Cambridge English. In the senior grades — intensive IELTS and SAT preparation."
+        }
+      ],
+      "outcomes": [
+        "Learning in English — understanding the teacher's explanations and study texts, completing tasks and applying subject knowledge.",
+        "Confident communication in English — asking questions, explaining solutions, discussing ideas and giving presentations.",
+        "Ready for IELTS and SAT — a strong language and academic foundation for a confident path to international universities."
+      ]
     }
   },
   "header": {
@@ -189,7 +234,7 @@
     "visit": "Book a visit",
     "rights": "© {{year}} Global School Dushanbe. All rights reserved.",
     "license": "Licensed by the Ministry of Education of Tajikistan",
-    "privacy": "Privacy policy"
+    "madeBy": "Website by"
   },
   "hero": {
     "imageAlt": "The Global School international school building in Dushanbe",
@@ -202,7 +247,14 @@
   "stages": {
     "label": "Education",
     "title": "Stages of education",
-    "more": "Learn more"
+    "more": "Learn more",
+    "show": "Show: {{name}}"
+  },
+  "teachers": {
+    "label": "Team",
+    "lines": ["Teach.", "Inspire.", "Guide."],
+    "lead": "People make a school. Meet the mentors who guide your child from the first lesson to university admission.",
+    "cta": "Meet all teachers"
   },
   "bento": {
     "label": "School life",
@@ -259,7 +311,8 @@
         "degree": "PhD in Educational Leadership, University of Cambridge",
         "certifications": ["IB Senior Examiner", "Delta Cambridge"],
         "experience": "18 years in international schools across Europe and Asia",
-        "avatarText": "AV"
+        "avatarText": "AV",
+        "tag": "Director"
       },
       {
         "name": "Shahnoza Ismoilova",
@@ -267,7 +320,8 @@
         "degree": "MSc in Applied Mathematics (Moscow State University / Bristol)",
         "certifications": ["National olympiad coach", "STEM Pedagogy Certificate"],
         "experience": "12 years coaching national olympiad medallists",
-        "avatarText": "SI"
+        "avatarText": "SI",
+        "tag": "STEM"
       },
       {
         "name": "David Miller",
@@ -275,7 +329,8 @@
         "degree": "MA Applied Linguistics, University of Edinburgh",
         "certifications": ["Official IELTS Examiner", "CELTA Trainer"],
         "experience": "14 years preparing students for Band 7.5–9.0",
-        "avatarText": "DM"
+        "avatarText": "DM",
+        "tag": "IELTS"
       },
       {
         "name": "Farhod Rahimov",
@@ -283,7 +338,8 @@
         "degree": "BSc Computer Science, KAIST",
         "certifications": ["Arduino Master Certified", "WRO Mentor"],
         "experience": "8 years of project work and hackathons",
-        "avatarText": "FR"
+        "avatarText": "FR",
+        "tag": "IT"
       }
     ],
     "campusLabel": "Environment",
@@ -324,7 +380,16 @@
     "clubsText": "Robotics, programming, chess, debates, arts and sports — with no need to drive your child around the city in the evening.",
     "grantsTitle": "Admission terms and grants",
     "grantsText": "Learn about the enrolment stages, scholarships for talented students and grants for taking IELTS.",
-    "grantsLink": "Go to Admissions"
+    "grantsLink": "Go to Admissions",
+    "cambridge": {
+      "badge": "English-medium classes · grades 1–11",
+      "subjects": "What we study",
+      "schedule": "How learning works",
+      "outcomes": "Key outcomes",
+      "note": "Results build up gradually, depending on the child's age, stage of study and starting level of English.",
+      "introTitle": "Get to know Cambridge classes",
+      "introText": "A consultation on learning in English and a school tour."
+    }
   },
   "admissions": {
     "badge": "Admissions 2026–2027",

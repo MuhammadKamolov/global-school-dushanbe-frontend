@@ -1,7 +1,13 @@
 import type { EducationStageKey } from './components/education/EducationView';
 import type { TabType } from './types';
 
-export const STAGE_KEYS: EducationStageKey[] = ['kindergarten', 'primary', 'middle', 'high'];
+export const STAGE_KEYS: EducationStageKey[] = [
+    'kindergarten',
+    'primary',
+    'middle',
+    'high',
+    'cambridge',
+];
 
 export const stagePath = (stage: EducationStageKey) => `/education/${stage}`;
 

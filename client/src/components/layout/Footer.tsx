@@ -1,7 +1,7 @@
 import { MapPin, Phone, Mail, Clock, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { WHATSAPP_URL } from '../../config';
+import { DEVELOPER, WHATSAPP_URL } from '../../config';
 import { STAGE_KEYS, TAB_PATHS, stagePath, type LinkState } from '../../routes';
 import { WhatsAppIcon } from '../icons/WhatsAppIcon';
 import { Logo } from './Logo';
@@ -15,7 +15,8 @@ export const Footer = ({ onOpenModal }: FooterProps) => {
 
     return (
         <footer className="bg-school-navy text-white border-t border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            {/* Весь футер поднимается одним блоком: колонки и нижняя строка вместе */}
+            <div data-reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
                     <div className="lg:col-span-4 space-y-4">
                         <div className="inline-flex items-center bg-white px-3.5 py-2 rounded-xl select-none shadow-xs">
@@ -230,13 +231,31 @@ export const Footer = ({ onOpenModal }: FooterProps) => {
                     </div>
                 </div>
 
-                <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+                {/*
+                    Нижняя строка. Телефон: три короткие строки по центру.
+                    Компьютер: слева права, по центру лицензия, справа автор сайта.
+                */}
+                <div className="mt-10 pt-6 border-t border-white/10 flex flex-col items-center gap-1.5 text-center text-[11px] leading-relaxed text-slate-400 lg:flex-row lg:justify-between lg:gap-6 lg:text-left">
                     {/* Год в готовом HTML — год сборки; после 31 декабря он разойдётся с годом в браузере */}
-                    <p suppressHydrationWarning>{t('footer.rights', { year: new Date().getFullYear() })}</p>
-                    <div className="flex items-center gap-4">
-                        <span>{t('footer.license')}</span>
-                        <span>{t('footer.privacy')}</span>
-                    </div>
+                    <p suppressHydrationWarning className="text-balance">
+                        {t('footer.rights', { year: new Date().getFullYear() })}
+                    </p>
+                    <p>{t('footer.license')}</p>
+                    <p>
+                        {t('footer.madeBy')}{' '}
+                        {DEVELOPER.url ? (
+                            <a
+                                href={DEVELOPER.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-semibold text-slate-300 hover:text-white transition-colors"
+                            >
+                                {DEVELOPER.name}
+                            </a>
+                        ) : (
+                            <span className="font-semibold text-slate-300">{DEVELOPER.name}</span>
+                        )}
+                    </p>
                 </div>
             </div>
         </footer>

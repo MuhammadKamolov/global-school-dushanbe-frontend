@@ -1,8 +1,8 @@
 /** Контурная иконка WhatsApp (Tabler Icons, лицензия MIT): в lucide-react логотипов компаний нет. */
-export const WhatsAppIcon = () => (
+export const WhatsAppIcon = ({ className = 'w-4 h-4' }: { className?: string }) => (
     <svg
         aria-hidden="true"
-        className="w-4 h-4"
+        className={className}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

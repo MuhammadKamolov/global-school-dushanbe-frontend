@@ -90,22 +90,405 @@
   .banner-glow {
     background: radial-gradient(circle, rgb(200 220 240 / 9.9%) 0px, rgb(200 220 240 / 9.8%) 40px, rgb(200 220 240 / 9.3%) 80px, rgb(200 220 240 / 8.2%) 120px, rgb(200 220 240 / 6.2%) 160px, rgb(200 220 240 / 3.9%) 200px, rgb(200 220 240 / 1.8%) 240px, rgb(200 220 240 / 0.7%) 280px, rgb(200 220 240 / 0.0%) 320px);
   }
+}
 
-  /* Плавное появление нового содержимого при смене вкладки */
-  .content-in {
-    animation: content-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
+/*
+ * ===== Движение на сайте =====
+ * Всё ниже — только transform и opacity: браузер делает их сам, без перерисовки страницы.
+ * При отключённых анимациях в системе (prefers-reduced-motion) ничего из этого не играет.
+ */
 
-  @media (prefers-reduced-motion: reduce) {
-    .content-in {
-      animation: none;
-    }
+/* --- Логотип проявляется слева направо, под ним пробегает маленькая спираль ДНК --- */
+.logo-live {
+  animation: logo-wipe 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Дорожка под логотипом во всю его ширину: спираль едет по ней от левого края к правому */
+.logo-dna {
+  --turn: 640ms;
+
+  position: absolute;
+  /* В файле логотипа по краям пустые поля: дорожка идёт от щита до буквы L, а не дальше */
+  left: 3.2%;
+  right: 6.9%;
+  bottom: -11px;
+  height: 10px;
+  pointer-events: none;
+  animation: logo-dna-run 1500ms cubic-bezier(0.4, 0, 0.2, 1) 300ms both;
+}
+
+.logo-dna-helix {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+/* Одна пара: две точки и перекладина между ними */
+.logo-dna-helix > span {
+  position: relative;
+  width: 5px;
+  height: 100%;
+}
+
+.logo-dna-helix b,
+.logo-dna-helix i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* Каждая следующая пара отстаёт на долю оборота — так спираль закручивается по длине */
+  animation: logo-dna-twist var(--turn) calc(var(--i) * -95ms) 5 both;
+}
+
+.logo-dna-helix b {
+  width: 3.5px;
+  height: 3.5px;
+  margin: -1.75px;
+  border-radius: 9999px;
+  background-color: var(--color-school-navy);
+}
+
+/* Вторая точка пары идёт в противофазе: когда первая наверху, вторая внизу */
+.logo-dna-helix b + b {
+  background-color: var(--color-school-terracotta);
+  animation-delay: calc(var(--i) * -95ms - var(--turn) / 2);
+}
+
+.logo-dna-helix i {
+  width: 1px;
+  height: 7px;
+  margin: -3.5px -0.5px;
+  background-color: var(--color-school-navy);
+  opacity: 0.3;
+  animation-name: logo-dna-rung;
+}
+
+@keyframes logo-wipe {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
   }
 }
 
-@keyframes content-in {
+@keyframes logo-dna-run {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateX(0);
+  }
+
+  12%,
+  84% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% - 35px));
+    visibility: hidden;
+  }
+}
+
+/* Точка идёт по кругу, который мы видим сбоку: вверх, к нам (крупнее), вниз, от нас (мельче) */
+@keyframes logo-dna-twist {
+  0%,
+  100% {
+    transform: translateY(-3.5px) scale(1);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+
+  25% {
+    transform: translateY(0) scale(1.3);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+
+  50% {
+    transform: translateY(3.5px) scale(1);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+
+  75% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0.45;
+    animation-timing-function: ease-out;
+  }
+}
+
+/* Перекладина: когда точки сходятся посередине, она сжимается в ноль */
+@keyframes logo-dna-rung {
+  0%,
+  50%,
+  100% {
+    transform: scaleY(1);
+    animation-timing-function: ease-in;
+  }
+
+  25%,
+  75% {
+    transform: scaleY(0);
+    animation-timing-function: ease-out;
+  }
+}
+
+/* --- Первый экран: строки проявляются одна за другой --- */
+/*
+ * Текст в шапке страницы поднимается сразу при открытии, строка за строкой:
+ * .hero-rise — главная, .rise-group — тёмные баннеры остальных страниц (их дети).
+ * Это чистый CSS: работает с первого кадра, поэтому текст не мигает до загрузки скриптов.
+ */
+.hero-rise,
+.rise-group > * {
+  animation: reveal-soft 1000ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 100ms);
+}
+
+.rise-group > :nth-child(2) {
+  --i: 1;
+}
+.rise-group > :nth-child(3) {
+  --i: 2;
+}
+.rise-group > :nth-child(4) {
+  --i: 3;
+}
+.rise-group > :nth-child(n + 5) {
+  --i: 4;
+}
+
+/*
+ * --- Появление текста и блоков при прокрутке (src/reveal.ts) ---
+ * Блок мягко проявляется и чуть поднимается. Прячем только после запуска скрипта,
+ * когда на <html> появился класс reveal-on: без скрипта вся страница видна сразу.
+ */
+.reveal-on [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+.reveal-on [data-reveal][data-revealed='anim'] {
+  animation: reveal-soft 1100ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 130ms);
+}
+
+@keyframes reveal-soft {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/*
+ * Карточки карусели уже сдвинуты через transform, поэтому их появление двигает
+ * отдельное свойство translate: одно другому не мешает.
+ */
+.reveal-on .stage-card[data-revealed='anim'] {
+  animation-name: reveal-card;
+  /* От центра к краям: средняя карточка первой, крайние последними */
+  animation-delay: calc(var(--dist, 0) * 170ms);
+}
+
+@keyframes reveal-card {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+/* --- Ступени образования: карусель, средняя карточка впереди --- */
+.stage-deck {
+  /*
+   * Ширина средней карточки: до 320 пикселей. На узком экране она меньше,
+   * но не уже 280 пикселей — иначе текст в ней станет слишком мелким.
+   */
+  --card-w: clamp(17.5rem, 80vw, 20rem);
+
+  display: grid;
+  justify-items: center;
+  padding: 1.5rem 0 2rem;
+  touch-action: pan-y;
+}
+
+/* На компьютере карточки подстраиваются под ширину экрана, чтобы помещались все пять */
+@media (min-width: 64rem) {
+  .stage-deck {
+    --card-w: clamp(17.5rem, calc((100vw - 2.5rem) / 4.44), 20rem);
+  }
+}
+
+.stage-card {
+  position: relative;
+  grid-area: 1 / 1;
+  width: var(--card-w);
+  /* 1em внутри карточки — 16px при полной ширине и пропорционально меньше при узкой */
+  font-size: calc(var(--card-w) / 20);
+  transform: translateX(calc(var(--x) * 100%)) scale(var(--s));
+  transition: transform 650ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  /* Карточка заранее лежит на своём слое: при переключении браузер двигает готовую картинку */
+  will-change: transform;
+}
+
+/*
+ * Большая тень средней карточки лежит на отдельном слое, и меняется только его прозрачность.
+ * Саму тень (box-shadow) анимировать нельзя: браузер перерисовывал бы её каждый кадр.
+ */
+.stage-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 25px 50px -12px rgb(20 43 84 / 28%);
+  opacity: var(--lift);
+  pointer-events: none;
+  transition: opacity 650ms ease;
+}
+
+/* Точки под каруселью: ряд едет вместе с карточками, большая тёмная точка всегда посередине */
+.stage-dots {
+  position: relative;
+  width: 7.5rem;
+  height: 1.5rem;
+  margin: 0 auto;
+}
+
+.stage-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.75rem;
+  cursor: pointer;
+  transform: translateX(calc(var(--x) * 1.5rem));
+  transition: transform 650ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.stage-dot > span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--color-school-navy);
+  opacity: var(--o);
+  transform: scale(var(--s));
+  transition:
+    transform 650ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 650ms ease;
+}
+
+/*
+ * Карусель идёт по кругу: крайняя карточка переходит на другой край. Через весь ряд
+ * она не едет — сразу встаёт на новое место и проявляется.
+ */
+.stage-card[data-jump],
+.stage-dot[data-jump] {
+  transition: none;
+  /* Длительность равна паузе между шагами карусели (STEP_GAP в EducationStages.tsx) */
+  animation: stage-jump 300ms ease both;
+}
+
+@keyframes stage-jump {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Боковые карточки бледнее: поверх лежит дымка цвета фона секции */
+.stage-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-slate-50);
+  opacity: var(--veil);
+  pointer-events: none;
+  transition: opacity 650ms ease;
+}
+
+/* --- Учителя: три карточки, открытая широкая, остальные узкие --- */
+.teacher-row {
+  display: flex;
+  margin-right: -0.75rem;
+  container-type: inline-size;
+}
+
+.teacher-card {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-right: 0.75rem;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  transition:
+    flex-grow 650ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    margin 650ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 400ms ease;
+}
+
+.teacher-card[data-state='open'] {
+  flex-grow: 3.4;
+}
+
+.teacher-card-info,
+.teacher-card-tag {
+  transition: opacity 350ms ease;
+}
+
+/* Инициалы вместо фотографии: в узкой карточке уменьшаются, чтобы поместиться */
+.teacher-card-initials {
+  transform: scale(0.42);
+  transition: transform 650ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.teacher-card[data-state='open'] .teacher-card-initials {
+  transform: none;
+}
+
+/*
+ * Подпись сразу шириной с раскрытую карточку (её доля в ряду — 3.4 из 5.4),
+ * поэтому строки не переносятся заново, пока карточка раздвигается.
+ */
+.teacher-card-info {
+  width: 12.5rem;
+  width: calc((100cqw - 2.25rem) * 0.6296);
+  opacity: 0;
+}
+
+.teacher-card[data-state='open'] .teacher-card-info {
+  opacity: 1;
+  transition-delay: 220ms;
+}
+
+.teacher-card[data-state='open'] .teacher-card-tag {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-live,
+  .hero-rise,
+  .rise-group > * {
+    animation: none;
+  }
+
+  .logo-dna {
+    display: none;
+  }
+
+  .stage-card[data-jump],
+  .stage-dot[data-jump] {
+    animation: none;
+  }
+
+  .stage-card,
+  .stage-card::before,
+  .stage-card::after,
+  .stage-dot,
+  .stage-dot > span,
+  .teacher-card,
+  .teacher-card-initials,
+  .teacher-card-info,
+  .teacher-card-tag {
+    transition: none;
   }
 }
