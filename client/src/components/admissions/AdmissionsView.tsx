@@ -2,8 +2,6 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { HelpCircle, ChevronDown, CheckCircle2, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { BannerGlow } from '../layout/BannerGlow';
-import { WhatsAppIcon } from '../icons/WhatsAppIcon';
-import { WHATSAPP_URL } from '../../config';
 
 interface AdmissionsViewProps {
     onOpenInquiryModal: () => void;
@@ -122,30 +120,16 @@ export const AdmissionsView = ({ onOpenInquiryModal }: AdmissionsViewProps) => {
                                     </p>
                                 </div>
 
-                                {/* Первый шаг можно сделать сразу: открыть форму или написать школе */}
+                                {/* Первый шаг можно сделать сразу: кнопка открывает форму заявки */}
                                 {index === 0 && (
-                                    <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-                                        <button
-                                            type="button"
-                                            onClick={onOpenInquiryModal}
-                                            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[10px] font-bold uppercase tracking-wider rounded-lg shadow-xs transition cursor-pointer whitespace-nowrap"
-                                        >
-                                            <span>{t('header.apply')}</span>
-                                            <ArrowRight size={12} className="shrink-0" aria-hidden="true" />
-                                        </button>
-
-                                        {WHATSAPP_URL && (
-                                            <a
-                                                href={WHATSAPP_URL}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-1.5 text-xs font-bold text-school-navy hover:text-school-terracotta transition-colors"
-                                            >
-                                                <WhatsAppIcon className="w-4 h-4" />
-                                                <span>WhatsApp</span>
-                                            </a>
-                                        )}
-                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={onOpenInquiryModal}
+                                        className="mt-5 self-start inline-flex items-center gap-1.5 px-3.5 py-2 bg-school-terracotta hover:bg-school-terracotta-hover text-white text-[10px] font-bold uppercase tracking-wider rounded-lg shadow-xs transition cursor-pointer whitespace-nowrap"
+                                    >
+                                        <span>{t('header.apply')}</span>
+                                        <ArrowRight size={12} className="shrink-0" aria-hidden="true" />
+                                    </button>
                                 )}
                             </div>
                         ))}
