@@ -9,6 +9,7 @@ import { STAGE_KEYS, stagePath, type LinkState } from '../../routes';
  * Ступени образования: карусель из пяти карточек. Средняя стоит впереди, соседние меньше
  * и бледнее. Нажали на боковую карточку или точку — она выезжает в центр.
  * Карусель идёт по кругу: за последней карточкой снова первая.
+ * Если карусель не трогают, она листается сама (см. AUTO_IDLE ниже).
  * Карточка в центре — обычная ссылка на программу.
  *
  * Тексты ступеней лежат в переводах (programs.*). Карточка — это короткое превью,
@@ -65,6 +66,14 @@ const SWIPE = 40;
  * перешедшей на другой край (stage-jump в index.css).
  */
 const STEP_GAP = 300;
+
+/**
+ * Автопрокрутка. Карусель не трогали AUTO_IDLE миллисекунд — она начинает листаться сама,
+ * по одной карточке раз в AUTO_STEP. Любое действие человека (нажатие, свайп, стрелки)
+ * останавливает её, и отсчёт идёт заново.
+ */
+const AUTO_IDLE = 8000;
+const AUTO_STEP = 4000;
 
 /** Рисунок вместо фотографии: сеть из кружков и линий, как на стене школы. */
 const StageArt = () => (
@@ -123,6 +132,83 @@ export const EducationStages = () => {
 
     useEffect(() => () => window.clearTimeout(stepTimer.current), []);
 
+    // Автопрокрутка. Вся живёт здесь: таймер и то, что его останавливает
+    const carouselRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const box = carouselRef.current;
+        if (!box) return;
+
+        // Человек попросил в настройках поменьше движения — сами не листаем
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let timer: number | undefined;
+        let inView = false;
+        let hovered = false;
+        let focused = false;
+
+        const restart = (delay: number) => {
+            window.clearTimeout(timer);
+            // Не листаем, когда карусель не на экране, вкладка свёрнута, на карусели стоит
+            // мышь (человек читает или целится в карточку) или по ней ходят с клавиатуры
+            if (!inView || hovered || focused || document.hidden || calm.matches) return;
+            timer = window.setTimeout(() => {
+                setPosition(prev => ({ active: wrap(prev.active + 1), from: prev.active }));
+                restart(AUTO_STEP);
+            }, delay);
+        };
+        const wait = () => restart(AUTO_IDLE);
+
+        const onPointerEnter = (event: PointerEvent) => {
+            // Только мышь: у пальца «наведения» нет, после касания карусель осталась бы на паузе
+            if (event.pointerType !== 'mouse') return;
+            hovered = true;
+            wait();
+        };
+        const onPointerLeave = (event: PointerEvent) => {
+            if (event.pointerType !== 'mouse') return;
+            hovered = false;
+            wait();
+        };
+        const onFocusIn = (event: FocusEvent) => {
+            // :focus-visible — фокус с клавиатуры. Нажатие мышью тоже ставит фокус, но паузой не считается
+            focused = event.target instanceof Element && event.target.matches(':focus-visible');
+            wait();
+        };
+        const onFocusOut = () => {
+            focused = false;
+            wait();
+        };
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                inView = entry.isIntersecting;
+                wait();
+            },
+            { threshold: 0.4 },
+        );
+        observer.observe(box);
+
+        const touches = ['click', 'keydown', 'touchstart', 'touchend'] as const;
+        touches.forEach(name => box.addEventListener(name, wait, { passive: true }));
+        box.addEventListener('pointerenter', onPointerEnter);
+        box.addEventListener('pointerleave', onPointerLeave);
+        box.addEventListener('focusin', onFocusIn);
+        box.addEventListener('focusout', onFocusOut);
+        document.addEventListener('visibilitychange', wait);
+        calm.addEventListener('change', wait);
+
+        return () => {
+            window.clearTimeout(timer);
+            observer.disconnect();
+            touches.forEach(name => box.removeEventListener(name, wait));
+            box.removeEventListener('pointerenter', onPointerEnter);
+            box.removeEventListener('pointerleave', onPointerLeave);
+            box.removeEventListener('focusin', onFocusIn);
+            box.removeEventListener('focusout', onFocusOut);
+            document.removeEventListener('visibilitychange', wait);
+            calm.removeEventListener('change', wait);
+        };
+    }, []);
+
     // У Cambridge-классов описание длинное, поэтому для карточки у них свой короткий текст
     const summary = (id: EducationStageKey) =>
         id === 'cambridge' ? t('programs.cambridge.summary') : t(`programs.${id}.description`);
@@ -153,7 +239,7 @@ export const EducationStages = () => {
                     </p>
                 </div>
 
-                <div>
+                <div ref={carouselRef}>
                     <div
                         // Карточки появляются от центра к краям, когда карусель доехала до экрана
                         data-reveal-group="together"
