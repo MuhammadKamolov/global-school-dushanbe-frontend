@@ -107,15 +107,14 @@
         "Algebra, geometry and applied mathematics",
         "Physics, chemistry and biology with lab work",
         "Advanced English + a second foreign language",
-        "Programming (Python) and robotics",
+        "Programming and AI",
         "History, geography and critical thinking",
         "Debate club, olympiad preparation and sports"
       ],
       "schedule": [
         { "time": "08:00 – 13:15", "activity": "Academic blocks and lab sessions" },
         { "time": "13:15 – 14:00", "activity": "Lunch and rest on campus" },
-        { "time": "14:00 – 15:30", "activity": "Project work and consultations with teachers" },
-        { "time": "15:30 – 17:00", "activity": "Interest clubs, debates, IT and sports" }
+        { "time": "14:00 – 16:00", "activity": "Project work and consultations with teachers, interest clubs, debates, IT and sports" }
       ],
       "outcomes": [
         "The ability to present and defend their own research projects",
@@ -131,20 +130,19 @@
       "subjects": [
         "Intensive IELTS preparation (target score 7.0+)",
         "Preparation for SAT / subject exams",
-        "Track modules: STEM, IT, Economics & Business, Humanities",
-        "Academic writing and personal statement preparation",
-        "Career guidance and university admission support",
+        "Track modules: humanities and technical",
+        "Personal statement preparation",
+        "Career guidance",
         "Elective courses of the student's choice"
       ],
       "schedule": [
         { "time": "08:00 – 13:30", "activity": "Track subjects and language intensives" },
         { "time": "13:30 – 14:15", "activity": "Lunch and time with mentors" },
-        { "time": "14:15 – 16:00", "activity": "IELTS / SAT workshops and mock tests" },
-        { "time": "16:00 – 17:00", "activity": "One-to-one admission consultations" }
+        { "time": "14:15 – 16:00", "activity": "IELTS / SAT workshops and mock tests" }
       ],
       "outcomes": [
         "An official IELTS certificate and a ready applicant portfolio",
-        "A well-considered choice of profession and dream university",
+        "A well-considered choice of profession and university",
         "Admission to leading universities in Tajikistan, the CIS, Europe, the USA and Asia"
       ]
     },
@@ -401,7 +399,7 @@
     "steps": [
       {
         "title": "Submit an online application",
-        "description": "Fill in the online form on the website or contact the school's admissions office by phone or WhatsApp."
+        "description": "Fill in the online form on the website or message the school's admissions office."
       },
       {
         "title": "Personal tour",
@@ -409,7 +407,7 @@
       },
       {
         "title": "Comprehensive assessment",
-        "description": "An assessment of English level and mathematical logic, plus an interview with the school psychologist."
+        "description": "An assessment of the student's level of knowledge."
       },
       {
         "title": "Signing the agreement",
@@ -424,12 +422,12 @@
         "text": "Daily language practice with accredited teachers and native speakers."
       },
       {
-        "title": "Three meals a day",
-        "text": "A balanced menu designed around children's physiological needs."
+        "title": "Balanced meals",
+        "text": "Hot meals from the school's own kitchen, with a menu designed around children's needs."
       },
       {
         "title": "Courses & Clubs",
-        "text": "Robotics, lab workshops, the debate club and sports — at no extra charge."
+        "text": "Lab workshops, the debate club and sports — at no extra charge."
       }
     ],
     "faqTitle": "Frequently asked questions",
@@ -440,12 +438,12 @@
         "answer": "Teaching follows a bilingual international programme: key academic subjects (mathematics, natural sciences, IT) are taught in English, with parallel support for the national education standards."
       },
       {
-        "question": "How are the 100% grants for the official IELTS exam awarded?",
-        "answer": "Each term, senior students (grades 9–11) take part in the academic XP ranking. The top three overall receive full payment of the IELTS test fee at the official test centre in Dushanbe."
+        "question": "Is there school transport for children?",
+        "answer": "Yes, the school offers transport. It is paid for separately; please ask the school's accounts office about the cost."
       },
       {
         "question": "Are meals included in the daily schedule?",
-        "answer": "Yes. The full day (08:30 to 16:30) includes three balanced hot meals (breakfast, lunch and an afternoon snack) prepared in the school's own kitchen."
+        "answer": "Yes. The full day (08:30 to 16:30) includes balanced hot meals prepared in the school's own kitchen."
       },
       {
         "question": "What documents are needed to transfer from another school?",
