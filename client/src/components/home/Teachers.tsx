@@ -1,25 +1,31 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
-import { TAB_PATHS } from '../../routes';
 
 /*
- * Блок учителей: слева текст и кнопка, справа три карточки. Открытая карточка широкая,
- * с именем и должностью; две другие узкие. Навели или нажали на узкую — она раскрывается.
- * Здесь первые трое из списка; все остальные — на странице «О нас».
+ * Блок команды: слева текст, справа четыре карточки — директор и три учителя.
+ * Открытая карточка широкая, с именем и должностью; остальные узкие.
+ * Навели или нажали на узкую — она раскрывается.
  *
- * Тексты (имя, должность, короткая подпись tag) лежат в переводах: about.faculty.
+ * Тексты (имя, должность, короткая подпись tag) лежат в переводах: teachers.people.
+ * Число карточек записано ещё и в index.css (.teacher-card-info): поменяли здесь — поменять там.
  */
-
-/** Сколько учителей показываем на главной. */
-const SHOWN = 3;
 
 /**
- * Фотографии по порядку учителей в about.faculty, например '/images/teachers/vance.webp'.
- * Портрет вертикальный, примерно 3:4. Пока фотографий нет, показываем инициалы.
+ * Фотографии по порядку людей в teachers.people. Портрет вертикальный, 3:4 (900×1200).
+ * Человек стоит правее середины (лицо на 58% ширины): слева вверху место под логотип.
+ * Поэтому фото прижато не к центру, а чуть правее (.teacher-card-photo в index.css) —
+ * тогда в узкой карточке в полоску попадает лицо.
+ * Синий фон с большим щитом и затемнение внизу уже есть в самой картинке,
+ * а логотип в углу (щит, под ним GLOBAL и «— SCHOOL —») кладём поверх фото:
+ * его место считается в CSS, поэтому он не обрезается и на телефоне.
+ * Если фотографии нет (undefined), показываем инициалы.
  */
-const PHOTOS: (string | undefined)[] = [];
+const PHOTOS: (string | undefined)[] = [
+    '/images/teachers/director.webp',
+    '/images/teachers/teacher-1.webp',
+    '/images/teachers/teacher-2.webp',
+    '/images/teachers/teacher-3.webp',
+];
 
 /** Фон карточки без фотографии: чередуем цвета школы. */
 const PLACEHOLDERS = [
@@ -31,7 +37,7 @@ const PLACEHOLDERS = [
 
 export const Teachers = () => {
     const { t } = useTranslation();
-    const teachers = t('about.faculty', { returnObjects: true }).slice(0, SHOWN);
+    const teachers = t('teachers.people', { returnObjects: true });
     const lines = t('teachers.lines', { returnObjects: true });
 
     const [active, setActive] = useState(0);
@@ -57,14 +63,6 @@ export const Teachers = () => {
                     <p className="mt-5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-md">
                         {t('teachers.lead')}
                     </p>
-
-                    <Link
-                        to={TAB_PATHS.about}
-                        className="group mt-7 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-school-navy hover:bg-school-navy-dark text-white text-xs sm:text-sm font-bold shadow-lg transition-colors"
-                    >
-                        {t('teachers.cta')}
-                        <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
                 </div>
 
                 <ul data-reveal-group className="teacher-row h-[22rem] sm:h-[28rem] lg:h-[30rem]">
@@ -74,7 +72,8 @@ export const Teachers = () => {
 
                         return (
                             <li
-                                key={teacher.name}
+                                // Список постоянный и не переставляется, поэтому ключ — номер
+                                key={index}
                                 data-state={isOpen ? 'open' : 'closed'}
                                 // Тень как у тёмных баннеров на остальных страницах
                                 className="teacher-card shadow-xl"
@@ -89,13 +88,29 @@ export const Teachers = () => {
                                     className={`absolute inset-0 w-full text-left cursor-pointer ${PLACEHOLDERS[index % PLACEHOLDERS.length]}`}
                                 >
                                     {photo ? (
-                                        <img
-                                            src={photo}
-                                            alt=""
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="absolute inset-0 w-full h-full object-cover object-top"
-                                        />
+                                        // Фото всегда одного размера и не растягивается вместе с карточкой:
+                                        // карточка — это окошко, которое раздвигается над ним. Логотип лежит
+                                        // на самом фото и открывается вместе с ним, без своей анимации
+                                        <span className="teacher-card-photo">
+                                            <img
+                                                src={photo}
+                                                width={900}
+                                                height={1200}
+                                                alt=""
+                                                loading="lazy"
+                                                decoding="async"
+                                                className="block w-full h-full"
+                                            />
+                                            <img
+                                                src="/images/logo-lockup-white.webp"
+                                                width={600}
+                                                height={560}
+                                                alt=""
+                                                loading="lazy"
+                                                decoding="async"
+                                                className="teacher-card-logo"
+                                            />
+                                        </span>
                                     ) : (
                                         <span
                                             aria-hidden="true"
@@ -105,10 +120,11 @@ export const Teachers = () => {
                                         </span>
                                     )}
 
-                                    <span className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-school-navy-dark/90 to-transparent" />
+                                    {/* Затемнение начинается ниже подбородка: лицо остаётся чистым */}
+                                    <span className="absolute inset-x-0 bottom-0 h-[45%] bg-linear-to-t from-school-navy-dark/90 to-transparent" />
 
-                                    {/* Узкая карточка: короткая подпись снизу вверх */}
-                                    <span className="teacher-card-tag absolute left-1/2 bottom-4 -translate-x-1/2 px-2 py-3 rounded-md bg-school-navy-dark/85 text-white text-sm sm:text-base font-bold [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
+                                    {/* Узкая карточка: короткая подпись снизу вверх. Текст повёрнут, поэтому py — это отступы по бокам */}
+                                    <span className="teacher-card-tag absolute left-1/2 bottom-4 -translate-x-1/2 px-2 py-2 sm:py-3 rounded-md bg-school-navy-dark/85 text-white text-xs sm:text-base font-bold [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
                                         {teacher.tag}
                                     </span>
 

@@ -252,7 +252,12 @@
     "label": "Team",
     "lines": ["Teach.", "Inspire.", "Guide."],
     "lead": "People make a school. Meet the mentors who guide your child from the first lesson to university admission.",
-    "cta": "Meet all teachers"
+    "people": [
+      { "name": "Full Name", "role": "Head of School", "tag": "Head", "avatarText": "FN" },
+      { "name": "Full Name", "role": "Teacher", "tag": "Teacher", "avatarText": "FN" },
+      { "name": "Full Name", "role": "Teacher", "tag": "Teacher", "avatarText": "FN" },
+      { "name": "Full Name", "role": "Teacher", "tag": "Teacher", "avatarText": "FN" }
+    ]
   },
   "bento": {
     "label": "School life",
