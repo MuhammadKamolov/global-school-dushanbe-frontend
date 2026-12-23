@@ -69,10 +69,12 @@ const STEP_GAP = 300;
 
 /**
  * Автопрокрутка. Карусель не трогали AUTO_IDLE миллисекунд — она начинает листаться сама,
- * по одной карточке раз в AUTO_STEP. Любое действие человека (нажатие, свайп, стрелки)
- * останавливает её, и отсчёт идёт заново.
+ * по одной карточке раз в AUTO_STEP. Любое действие человека (нажатие, свайп, стрелки,
+ * движение мыши по карусели) останавливает её, и отсчёт идёт заново.
+ * Мышь, которая просто лежит на карусели, не мешает: иначе карусель стояла бы почти всегда,
+ * ведь она занимает всю ширину экрана и курсор после прокрутки обычно оказывается на ней.
  */
-const AUTO_IDLE = 8000;
+const AUTO_IDLE = 5000;
 const AUTO_STEP = 4000;
 
 /** Рисунок вместо фотографии: сеть из кружков и линий, как на стене школы. */
@@ -142,14 +144,12 @@ export const EducationStages = () => {
         const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
         let timer: number | undefined;
         let inView = false;
-        let hovered = false;
         let focused = false;
 
         const restart = (delay: number) => {
             window.clearTimeout(timer);
-            // Не листаем, когда карусель не на экране, вкладка свёрнута, на карусели стоит
-            // мышь (человек читает или целится в карточку) или по ней ходят с клавиатуры
-            if (!inView || hovered || focused || document.hidden || calm.matches) return;
+            // Не листаем, когда карусель не на экране, вкладка свёрнута или по ней ходят с клавиатуры
+            if (!inView || focused || document.hidden || calm.matches) return;
             timer = window.setTimeout(() => {
                 setPosition(prev => ({ active: wrap(prev.active + 1), from: prev.active }));
                 restart(AUTO_STEP);
@@ -157,16 +157,10 @@ export const EducationStages = () => {
         };
         const wait = () => restart(AUTO_IDLE);
 
-        const onPointerEnter = (event: PointerEvent) => {
-            // Только мышь: у пальца «наведения» нет, после касания карусель осталась бы на паузе
-            if (event.pointerType !== 'mouse') return;
-            hovered = true;
-            wait();
-        };
-        const onPointerLeave = (event: PointerEvent) => {
-            if (event.pointerType !== 'mouse') return;
-            hovered = false;
-            wait();
+        const onPointerMove = (event: PointerEvent) => {
+            // Человек водит мышью по карточкам — целится или читает: ждём заново.
+            // Касания пальцем сюда не идут, для них есть touchstart и touchend ниже
+            if (event.pointerType === 'mouse') wait();
         };
         const onFocusIn = (event: FocusEvent) => {
             // :focus-visible — фокус с клавиатуры. Нажатие мышью тоже ставит фокус, но паузой не считается
@@ -189,8 +183,7 @@ export const EducationStages = () => {
 
         const touches = ['click', 'keydown', 'touchstart', 'touchend'] as const;
         touches.forEach(name => box.addEventListener(name, wait, { passive: true }));
-        box.addEventListener('pointerenter', onPointerEnter);
-        box.addEventListener('pointerleave', onPointerLeave);
+        box.addEventListener('pointermove', onPointerMove, { passive: true });
         box.addEventListener('focusin', onFocusIn);
         box.addEventListener('focusout', onFocusOut);
         document.addEventListener('visibilitychange', wait);
@@ -200,8 +193,7 @@ export const EducationStages = () => {
             window.clearTimeout(timer);
             observer.disconnect();
             touches.forEach(name => box.removeEventListener(name, wait));
-            box.removeEventListener('pointerenter', onPointerEnter);
-            box.removeEventListener('pointerleave', onPointerLeave);
+            box.removeEventListener('pointermove', onPointerMove);
             box.removeEventListener('focusin', onFocusIn);
             box.removeEventListener('focusout', onFocusOut);
             document.removeEventListener('visibilitychange', wait);
