@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { TEAM_LOGO, TEAM_PHOTOS } from '../../data/team';
 
 /*
  * Блок команды: слева текст, справа четыре карточки — директор и три учителя.
@@ -10,22 +11,12 @@ import { useTranslation } from 'react-i18next';
  * Число карточек записано ещё и в index.css (.teacher-card-info): поменяли здесь — поменять там.
  */
 
-/**
- * Фотографии по порядку людей в teachers.people. Портрет вертикальный, 3:4 (900×1200).
- * Человек стоит правее середины (лицо на 58% ширины): слева вверху место под логотип.
- * Поэтому фото прижато не к центру, а чуть правее (.teacher-card-photo в index.css) —
- * тогда в узкой карточке в полоску попадает лицо.
- * Синий фон с большим щитом и затемнение внизу уже есть в самой картинке,
- * а логотип в углу (щит, под ним GLOBAL и «— SCHOOL —») кладём поверх фото:
- * его место считается в CSS, поэтому он не обрезается и на телефоне.
- * Если фотографии нет (undefined), показываем инициалы.
+/*
+ * Фотографии лежат в data/team.ts. Человек на них стоит правее середины, поэтому фото прижато
+ * не к центру, а чуть правее (.teacher-card-photo в index.css) — тогда в узкой карточке
+ * в полоску попадает лицо. Место логотипа на фото тоже считается в CSS,
+ * поэтому он не обрезается и на телефоне.
  */
-const PHOTOS: (string | undefined)[] = [
-    '/images/teachers/director.webp',
-    '/images/teachers/teacher-1.webp',
-    '/images/teachers/teacher-2.webp',
-    '/images/teachers/teacher-3.webp',
-];
 
 /** Фон карточки без фотографии: чередуем цвета школы. */
 const PLACEHOLDERS = [
@@ -68,7 +59,7 @@ export const Teachers = () => {
                 <ul data-reveal-group className="teacher-row h-[22rem] sm:h-[28rem] lg:h-[30rem]">
                     {teachers.map((teacher, index) => {
                         const isOpen = index === active;
-                        const photo = PHOTOS[index];
+                        const photo = TEAM_PHOTOS[index];
 
                         return (
                             <li
@@ -102,7 +93,7 @@ export const Teachers = () => {
                                                 className="block w-full h-full"
                                             />
                                             <img
-                                                src="/images/logo-lockup-white.webp"
+                                                src={TEAM_LOGO}
                                                 width={600}
                                                 height={560}
                                                 alt=""

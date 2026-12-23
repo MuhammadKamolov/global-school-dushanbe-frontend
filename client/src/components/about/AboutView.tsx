@@ -1,6 +1,7 @@
 import { ShieldCheck, ArrowRight, CheckCircle2, Building } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { TEAM_LOGO, TEAM_PHOTOS } from '../../data/team';
 import { TAB_PATHS } from '../../routes';
 import { BannerGlow } from '../layout/BannerGlow';
 
@@ -37,7 +38,8 @@ interface AboutViewProps {
 export const AboutView = ({ onOpenModal }: AboutViewProps) => {
     const { t } = useTranslation();
     const stats = t('about.stats', { returnObjects: true });
-    const facultyList = t('about.faculty', { returnObjects: true });
+    const team = t('teachers.people', { returnObjects: true });
+    const faculty = t('about.faculty', { returnObjects: true });
     const facilities = t('about.facilities', { returnObjects: true });
 
     return (
@@ -111,54 +113,94 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                             </h2>
                         </div>
                         <p className="mt-2 sm:mt-0 text-xs sm:text-sm text-slate-500 max-w-md">
-                            {t('about.facultyLead')}
+                            {t('teachers.lead')}
                         </p>
                     </div>
 
-                    <div data-reveal-group className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {facultyList.map(teacher => (
-                            <div
-                                key={teacher.name}
-                                className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition"
-                            >
-                                <div>
-                                    <div className="w-14 h-14 rounded-2xl bg-school-navy text-white text-base font-black flex items-center justify-center mb-4 shadow-xs">
-                                        {teacher.avatarText}
-                                    </div>
-                                    <h3 className="text-base font-bold text-school-navy mb-0.5">
-                                        {teacher.name}
-                                    </h3>
-                                    <span className="text-xs font-semibold text-school-terracotta block mb-3">
-                                        {teacher.role}
-                                    </span>
+                    {/*
+                      * Те же люди и фотографии, что в блоке команды на главной: имя и должность — из teachers.people,
+                      * образование, сертификаты и опыт — из about.faculty (по порядку людей). Пустые поля не показываем.
+                      */}
+                    <ul data-reveal-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {team.map((person, index) => {
+                            const details = faculty[index];
+                            const certifications = details?.certifications.filter(Boolean) ?? [];
 
-                                    <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                                        {teacher.degree}
-                                    </p>
-
-                                    <div className="space-y-1.5 mb-4">
-                                        {teacher.certifications.map(cert => (
-                                            <div
-                                                key={cert}
-                                                className="flex items-center gap-1.5 text-[11px] text-slate-500"
-                                            >
-                                                <CheckCircle2
-                                                    size={13}
-                                                    className="text-emerald-600 shrink-0"
-                                                    aria-hidden="true"
+                            return (
+                                <li
+                                    // Список постоянный и не переставляется, поэтому ключ — номер
+                                    key={index}
+                                    className="bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-xs flex flex-col hover:shadow-md transition"
+                                >
+                                    {/* Верх портрета: лицо, плечи и логотип в углу. Нижняя часть кадра сюда не попадает */}
+                                    <div className="relative aspect-square overflow-hidden bg-school-navy">
+                                        {TEAM_PHOTOS[index] && (
+                                            <>
+                                                <img
+                                                    src={TEAM_PHOTOS[index]}
+                                                    width={900}
+                                                    height={1200}
+                                                    alt=""
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    className="absolute inset-0 w-full h-full object-cover object-top"
                                                 />
-                                                <span>{cert}</span>
-                                            </div>
-                                        ))}
+                                                <img
+                                                    src={TEAM_LOGO}
+                                                    width={600}
+                                                    height={560}
+                                                    alt=""
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    className="absolute left-[6.5%] top-[6.5%] w-[33%] h-auto"
+                                                />
+                                            </>
+                                        )}
                                     </div>
-                                </div>
 
-                                <div className="pt-3 border-t border-slate-100 text-[11px] font-medium text-slate-400">
-                                    {t('about.experience', { value: teacher.experience })}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                                    <div className="p-6 flex flex-col grow">
+                                        <h3 className="text-base font-bold text-school-navy mb-0.5">
+                                            {person.name}
+                                        </h3>
+                                        <span className="text-xs font-semibold text-school-terracotta block mb-3">
+                                            {person.role}
+                                        </span>
+
+                                        {details?.degree && (
+                                            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                                                {details.degree}
+                                            </p>
+                                        )}
+
+                                        {certifications.length > 0 && (
+                                            <ul className="space-y-1.5 mb-4">
+                                                {certifications.map((cert, certIndex) => (
+                                                    <li
+                                                        key={certIndex}
+                                                        className="flex items-center gap-1.5 text-[11px] text-slate-500"
+                                                    >
+                                                        <CheckCircle2
+                                                            size={13}
+                                                            className="text-emerald-600 shrink-0"
+                                                            aria-hidden="true"
+                                                        />
+                                                        <span>{cert}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
+
+                                        {details?.experience && (
+                                            // mt-auto: строка опыта стоит у нижнего края, даже если текста выше мало
+                                            <div className="mt-auto pt-3 border-t border-slate-100 text-[11px] font-medium text-slate-400">
+                                                {t('about.experience', { value: details.experience })}
+                                            </div>
+                                        )}
+                                    </div>
+                                </li>
+                            );
+                        })}
+                    </ul>
                 </div>
 
                 <div className="mb-16">

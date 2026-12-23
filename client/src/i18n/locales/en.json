@@ -305,45 +305,28 @@
     ],
     "facultyLabel": "Expertise",
     "facultyTitle": "Teachers and academic mentors",
-    "facultyLead": "International examiners, authors of research programmes and certified Cambridge trainers.",
     "experience": "Experience: {{value}}",
     "faculty": [
-      {
-        "name": "Dr Alistair Vance",
-        "role": "Academic Director",
-        "degree": "PhD in Educational Leadership, University of Cambridge",
-        "certifications": ["IB Senior Examiner", "Delta Cambridge"],
-        "experience": "18 years in international schools across Europe and Asia",
-        "avatarText": "AV",
-        "tag": "Director"
-      },
-      {
-        "name": "Shahnoza Ismoilova",
-        "role": "Head of STEM and Exact Sciences",
-        "degree": "MSc in Applied Mathematics (Moscow State University / Bristol)",
-        "certifications": ["National olympiad coach", "STEM Pedagogy Certificate"],
-        "experience": "12 years coaching national olympiad medallists",
-        "avatarText": "SI",
-        "tag": "STEM"
-      },
-      {
-        "name": "David Miller",
-        "role": "IELTS & Academic English Programme Coordinator",
-        "degree": "MA Applied Linguistics, University of Edinburgh",
-        "certifications": ["Official IELTS Examiner", "CELTA Trainer"],
-        "experience": "14 years preparing students for Band 7.5–9.0",
-        "avatarText": "DM",
-        "tag": "IELTS"
-      },
-      {
-        "name": "Farhod Rahimov",
-        "role": "Robotics and IT Lab Supervisor",
-        "degree": "BSc Computer Science, KAIST",
-        "certifications": ["Arduino Master Certified", "WRO Mentor"],
-        "experience": "8 years of project work and hackathons",
-        "avatarText": "FR",
-        "tag": "IT"
-      }
+        {
+            "degree": "Education: university and degree",
+            "certifications": ["Certificate or achievement", "Certificate or achievement"],
+            "experience": "N years"
+        },
+        {
+            "degree": "Education: university and degree",
+            "certifications": ["Certificate or achievement", "Certificate or achievement"],
+            "experience": "N years"
+        },
+        {
+            "degree": "Education: university and degree",
+            "certifications": ["Certificate or achievement", "Certificate or achievement"],
+            "experience": "N years"
+        },
+        {
+            "degree": "Education: university and degree",
+            "certifications": ["Certificate or achievement", "Certificate or achievement"],
+            "experience": "N years"
+        }
     ],
     "campusLabel": "Environment",
     "campusTitle": "The campus in Dushanbe",

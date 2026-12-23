@@ -305,45 +305,28 @@
     ],
     "facultyLabel": "Экспертиза",
     "facultyTitle": "Преподаватели и академические наставники",
-    "facultyLead": "Международные экзаменаторы, авторы исследовательских программ и сертифицированные тренеры Cambridge.",
     "experience": "Опыт: {{value}}",
     "faculty": [
-      {
-        "name": "Д-р Алистер Вэнс",
-        "role": "Академический директор",
-        "degree": "PhD in Educational Leadership, University of Cambridge",
-        "certifications": ["IB Senior Examiner", "Delta Cambridge"],
-        "experience": "18 лет в международных школах Европы и Азии",
-        "avatarText": "АВ",
-        "tag": "Директор"
-      },
-      {
-        "name": "Шахноза Исмоилова",
-        "role": "Руководитель направления STEM и точных наук",
-        "degree": "Магистр прикладной математики (МГУ / Бристоль)",
-        "certifications": ["Олимпиадный тренер РТ", "STEM Pedagogy Certificate"],
-        "experience": "12 лет подготовки призёров республиканских олимпиад",
-        "avatarText": "ШИ",
-        "tag": "STEM"
-      },
-      {
-        "name": "Дэвид Миллер",
-        "role": "Координатор программы IELTS & Academic English",
-        "degree": "MA Applied Linguistics, University of Edinburgh",
-        "certifications": ["Official IELTS Examiner", "CELTA Trainer"],
-        "experience": "14 лет подготовки к экзаменам Band 7.5–9.0",
-        "avatarText": "ДМ",
-        "tag": "IELTS"
-      },
-      {
-        "name": "Фарход Раҳимов",
-        "role": "Куратор лаборатории робототехники и IT",
-        "degree": "BSc Computer Science, KAIST",
-        "certifications": ["Arduino Master Certified", "WRO Mentor"],
-        "experience": "8 лет проектной работы и хакатонов",
-        "avatarText": "ФР",
-        "tag": "IT"
-      }
+        {
+            "degree": "Образование: вуз и специальность",
+            "certifications": ["Сертификат или достижение", "Сертификат или достижение"],
+            "experience": "N лет"
+        },
+        {
+            "degree": "Образование: вуз и специальность",
+            "certifications": ["Сертификат или достижение", "Сертификат или достижение"],
+            "experience": "N лет"
+        },
+        {
+            "degree": "Образование: вуз и специальность",
+            "certifications": ["Сертификат или достижение", "Сертификат или достижение"],
+            "experience": "N лет"
+        },
+        {
+            "degree": "Образование: вуз и специальность",
+            "certifications": ["Сертификат или достижение", "Сертификат или достижение"],
+            "experience": "N лет"
+        }
     ],
     "campusLabel": "Среда",
     "campusTitle": "Пространство кампуса в Душанбе",

@@ -305,45 +305,28 @@
     ],
     "facultyLabel": "Коршиносӣ",
     "facultyTitle": "Омӯзгорон ва мураббиёни академӣ",
-    "facultyLead": "Имтиҳонгирандагони байналмилалӣ, муаллифони барномаҳои таҳқиқотӣ ва тренерони сертификатсияшудаи Cambridge.",
     "experience": "Таҷриба: {{value}}",
     "faculty": [
-      {
-        "name": "Д-р Алистер Вэнс",
-        "role": "Директори академӣ",
-        "degree": "PhD in Educational Leadership, University of Cambridge",
-        "certifications": ["IB Senior Examiner", "Delta Cambridge"],
-        "experience": "18 сол дар мактабҳои байналмилалии Аврупо ва Осиё",
-        "avatarText": "АВ",
-        "tag": "Директор"
-      },
-      {
-        "name": "Шаҳноза Исмоилова",
-        "role": "Роҳбари самти STEM ва илмҳои дақиқ",
-        "degree": "Магистри математикаи амалӣ (МДУ / Бристол)",
-        "certifications": ["Мураббии олимпиадавии ҶТ", "STEM Pedagogy Certificate"],
-        "experience": "12 соли омодасозии ғолибони олимпиадаҳои ҷумҳуриявӣ",
-        "avatarText": "ШИ",
-        "tag": "STEM"
-      },
-      {
-        "name": "Дэвид Миллер",
-        "role": "Ҳамоҳангсози барномаи IELTS & Academic English",
-        "degree": "MA Applied Linguistics, University of Edinburgh",
-        "certifications": ["Official IELTS Examiner", "CELTA Trainer"],
-        "experience": "14 соли омодасозӣ ба имтиҳонҳо бо Band 7.5–9.0",
-        "avatarText": "ДМ",
-        "tag": "IELTS"
-      },
-      {
-        "name": "Фарҳод Раҳимов",
-        "role": "Куратори лабораторияи робототехника ва IT",
-        "degree": "BSc Computer Science, KAIST",
-        "certifications": ["Arduino Master Certified", "WRO Mentor"],
-        "experience": "8 соли кори лоиҳавӣ ва хакатонҳо",
-        "avatarText": "ФР",
-        "tag": "IT"
-      }
+        {
+            "degree": "Маълумот: донишгоҳ ва ихтисос",
+            "certifications": ["Сертификат ё дастовард", "Сертификат ё дастовард"],
+            "experience": "N сол"
+        },
+        {
+            "degree": "Маълумот: донишгоҳ ва ихтисос",
+            "certifications": ["Сертификат ё дастовард", "Сертификат ё дастовард"],
+            "experience": "N сол"
+        },
+        {
+            "degree": "Маълумот: донишгоҳ ва ихтисос",
+            "certifications": ["Сертификат ё дастовард", "Сертификат ё дастовард"],
+            "experience": "N сол"
+        },
+        {
+            "degree": "Маълумот: донишгоҳ ва ихтисос",
+            "certifications": ["Сертификат ё дастовард", "Сертификат ё дастовард"],
+            "experience": "N сол"
+        }
     ],
     "campusLabel": "Муҳит",
     "campusTitle": "Фазои кампус дар Душанбе",
