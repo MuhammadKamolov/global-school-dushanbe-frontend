@@ -28,6 +28,49 @@ interface TabLine {
     width: number;
 }
 
+/**
+ * Логотип ступени: стоит напротив её описания. У детского сада и Cambridge-классов свой знак,
+ * у школьных ступеней — логотип школы. width и height — настоящий размер файла: браузер
+ * заранее оставляет место. Логотип Cambridge заметно шире остальных, поэтому размер на
+ * странице задан у каждого свой — так они выглядят одинаково весомо.
+ */
+interface StageLogo {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    className: string;
+}
+
+const SCHOOL_LOGO: StageLogo = {
+    src: '/images/logo-new.png',
+    alt: 'Global School',
+    width: 1000,
+    height: 416,
+    className: 'w-36 sm:w-44 lg:w-52',
+};
+
+const STAGE_LOGOS: Record<EducationStageKey, StageLogo> = {
+    kindergarten: {
+        // Широкий вариант, собранный из круглого логотипа сада: щит сверху, название в одну строку
+        src: '/images/global-kids.webp',
+        alt: 'Global Kids',
+        width: 900,
+        height: 420,
+        className: 'w-36 sm:w-44 lg:w-52',
+    },
+    primary: SCHOOL_LOGO,
+    middle: SCHOOL_LOGO,
+    high: SCHOOL_LOGO,
+    cambridge: {
+        src: '/images/cambridge-logo.png',
+        alt: 'Cambridge',
+        width: 480,
+        height: 81,
+        className: 'w-40 sm:w-48 lg:w-56',
+    },
+};
+
 /** Линия под вкладкой нарисована шириной 100px и растягивается через scaleX. */
 const TAB_LINE_BASE = 100;
 /** За сколько миллисекунд линия переезжает под другую вкладку. */
@@ -38,6 +81,7 @@ const TAB_PEEK = 56;
 export const EducationView = ({ onOpenModal, selectedStage }: EducationViewProps) => {
     const { t, i18n } = useTranslation();
     const currentProgram = t(`programs.${selectedStage}`, { returnObjects: true });
+    const stageLogo = STAGE_LOGOS[selectedStage];
 
     // На телефоне вкладки — это текст с линией под выбранной, ряд листается вбок.
     // Линия одна на весь ряд и переезжает под новую вкладку. Ряд подвигается, только если
@@ -308,6 +352,16 @@ export const EducationView = ({ onOpenModal, selectedStage }: EducationViewProps
                                     {currentProgram.description}
                                 </p>
                             </div>
+
+                            {/* На большом экране логотип стоит справа от текста, на телефоне — над ним */}
+                            <img
+                                src={stageLogo.src}
+                                width={stageLogo.width}
+                                height={stageLogo.height}
+                                alt={stageLogo.alt}
+                                decoding="async"
+                                className={`order-first lg:order-none shrink-0 h-auto ${stageLogo.className}`}
+                            />
                         </div>
 
                         <div data-reveal-group className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
