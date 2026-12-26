@@ -304,36 +304,6 @@
       { "label": "Admission", "note": "To accredited universities worldwide" },
       { "label": "Courses and clubs", "note": "Included in the full day" }
     ],
-    "facultyLabel": "Expertise",
-    "facultyTitle": "Teachers and academic mentors",
-    "experience": "Experience: {{value}}",
-    "faculty": [
-        {
-            "degree": "Education: university and degree",
-            "certifications": ["Certificate or achievement", "Certificate or achievement"],
-            "experience": "N years"
-        },
-        {
-            "degree": "Education: university and degree",
-            "certifications": ["Certificate or achievement", "Certificate or achievement"],
-            "experience": "N years"
-        },
-        {
-            "degree": "Education: university and degree",
-            "certifications": ["Certificate or achievement", "Certificate or achievement"],
-            "experience": "N years"
-        },
-        {
-            "degree": "Education: university and degree",
-            "certifications": ["Certificate or achievement", "Certificate or achievement"],
-            "experience": "N years"
-        },
-        {
-            "degree": "Education: university and degree",
-            "certifications": ["Certificate or achievement", "Certificate or achievement"],
-            "experience": "N years"
-        }
-    ],
     "campusLabel": "Environment",
     "campusTitle": "The campus in Dushanbe",
     "facilities": [
