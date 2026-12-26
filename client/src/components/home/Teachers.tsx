@@ -1,14 +1,15 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TEAM_LOGO, TEAM_PHOTOS } from '../../data/team';
 
 /*
- * Блок команды: слева текст, справа четыре карточки — директор и три учителя.
+ * Блок команды: слева текст, справа ряд карточек — директор и учителя.
  * Открытая карточка широкая, с именем и должностью; остальные узкие.
  * Навели или нажали на узкую — она раскрывается.
  *
  * Тексты (имя, должность, короткая подпись tag) лежат в переводах: teachers.people.
- * Число карточек записано ещё и в index.css (.teacher-card-info): поменяли здесь — поменять там.
+ * Сколько людей в переводах, столько и карточек: их число передаётся в CSS (--team-count),
+ * и ширина карточек пересчитывается сама.
  */
 
 /*
@@ -56,7 +57,11 @@ export const Teachers = () => {
                     </p>
                 </div>
 
-                <ul data-reveal-group className="teacher-row h-[22rem] sm:h-[28rem] lg:h-[30rem]">
+                <ul
+                    data-reveal-group
+                    className="teacher-row h-[22rem] sm:h-[28rem] lg:h-[30rem]"
+                    style={{ '--team-count': teachers.length } as CSSProperties}
+                >
                     {teachers.map((teacher, index) => {
                         const isOpen = index === active;
                         const photo = TEAM_PHOTOS[index];

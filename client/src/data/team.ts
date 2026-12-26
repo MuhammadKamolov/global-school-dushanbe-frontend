@@ -1,5 +1,5 @@
 /**
- * Фотографии команды по порядку людей в переводах (teachers.people): директор и три учителя.
+ * Фотографии команды по порядку людей в переводах (teachers.people): директор и четыре учителя.
  * Один список на оба места, где показана команда: главная страница и «О нас».
  *
  * Портрет вертикальный, 3:4 (900×1200). Человек стоит правее середины (лицо на 58% ширины):
@@ -9,6 +9,7 @@
  */
 export const TEAM_PHOTOS: (string | undefined)[] = [
     '/images/teachers/director.webp',
+    '/images/teachers/teacher-4.webp',
     '/images/teachers/teacher-1.webp',
     '/images/teachers/teacher-2.webp',
     '/images/teachers/teacher-3.webp',

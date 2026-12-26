@@ -406,10 +406,17 @@
   transition: opacity 650ms ease;
 }
 
-/* --- Учителя: три карточки, открытая широкая, остальные узкие --- */
+/*
+ * --- Команда: ряд карточек, открытая широкая, остальные узкие ---
+ * --team-count — сколько карточек (ставит сам компонент Teachers), --team-open — во сколько раз
+ * открытая шире узкой, --team-gap — отступ между карточками (на телефоне меньше: карточек пять).
+ */
 .teacher-row {
+  --team-count: 4;
+  --team-open: 3.4;
+  --team-gap: 0.5rem;
   display: flex;
-  margin-right: -0.75rem;
+  margin-right: calc(var(--team-gap) * -1);
   /* size, а не inline-size: фотографиям нужна ещё и высота ряда (cqh) */
   container-type: size;
 }
@@ -418,7 +425,7 @@
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  margin-right: 0.75rem;
+  margin-right: var(--team-gap);
   overflow: hidden;
   border-radius: 1.5rem;
   transition:
@@ -428,7 +435,13 @@
 }
 
 .teacher-card[data-state='open'] {
-  flex-grow: 3.4;
+  flex-grow: var(--team-open);
+}
+
+@media (min-width: 40rem) {
+  .teacher-row {
+    --team-gap: 0.75rem;
+  }
 }
 
 .teacher-card-info,
@@ -447,24 +460,26 @@
 }
 
 /*
- * Подпись сразу шириной с раскрытую карточку, поэтому строки не переносятся заново,
- * пока карточка раздвигается. Карточек четыре: раскрытая занимает 3.4 доли из 6.4,
- * между карточками четыре отступа по 0.75rem.
+ * Подпись сразу шириной с раскрытую карточку (--open-w, считается ниже), поэтому строки
+ * не переносятся заново, пока карточка раздвигается.
  */
 .teacher-card-info {
-  width: 12.5rem;
-  width: calc((100cqw - 3rem) * 0.53125);
+  width: var(--open-w);
   opacity: 0;
 }
 
 /*
  * Фотография. Её размер не зависит от ширины карточки, поэтому при раскрытии человек
  * не увеличивается и не съезжает: карточка просто раздвигается над фото, как окошко.
- * --open-w — ширина раскрытой карточки (считается так же, как у подписи выше),
+ * --open-w — ширина раскрытой карточки: из ширины ряда вычитаем отступы, остаток делим на доли
+ * (узкая карточка — одна доля, раскрытая — --team-open долей),
  * --photo-w — ширина фото: чтобы закрыть и раскрытую карточку, и всю её высоту (кадр 3:4).
  */
 .teacher-card {
-  --open-w: calc((100cqw - 3rem) * 0.53125);
+  --open-w: calc(
+    (100cqw - var(--team-count) * var(--team-gap)) * var(--team-open) /
+      (var(--team-count) - 1 + var(--team-open))
+  );
   --photo-w: max(var(--open-w), 75cqh);
   --logo-inset: 0.625rem;
 }

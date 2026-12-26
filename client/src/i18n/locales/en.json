@@ -256,6 +256,7 @@
       { "name": "Full Name", "role": "Head of School", "tag": "Head", "avatarText": "FN" },
       { "name": "Full Name", "role": "Teacher", "tag": "Teacher", "avatarText": "FN" },
       { "name": "Full Name", "role": "Teacher", "tag": "Teacher", "avatarText": "FN" },
+      { "name": "Full Name", "role": "Teacher", "tag": "Teacher", "avatarText": "FN" },
       { "name": "Full Name", "role": "Teacher", "tag": "Teacher", "avatarText": "FN" }
     ]
   },
@@ -307,6 +308,11 @@
     "facultyTitle": "Teachers and academic mentors",
     "experience": "Experience: {{value}}",
     "faculty": [
+        {
+            "degree": "Education: university and degree",
+            "certifications": ["Certificate or achievement", "Certificate or achievement"],
+            "experience": "N years"
+        },
         {
             "degree": "Education: university and degree",
             "certifications": ["Certificate or achievement", "Certificate or achievement"],

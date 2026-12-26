@@ -121,7 +121,7 @@ export const AboutView = ({ onOpenModal }: AboutViewProps) => {
                       * Те же люди и фотографии, что в блоке команды на главной: имя и должность — из teachers.people,
                       * образование, сертификаты и опыт — из about.faculty (по порядку людей). Пустые поля не показываем.
                       */}
-                    <ul data-reveal-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <ul data-reveal-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
                         {team.map((person, index) => {
                             const details = faculty[index];
                             const certifications = details?.certifications.filter(Boolean) ?? [];
